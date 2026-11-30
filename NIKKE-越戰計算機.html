@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIKKE 越戰計算機</title>
+<style>
+:root{--bg:#0f1117;--panel:#171a23;--panel2:#1f2330;--line:#2b3040;--text:#e8eaf0;--muted:#9aa3b5;--accent:#7c6cff;--accent2:#4fc3f7;--good:#3ddc84;--warn:#ffb347;--bad:#ff5c7a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:var(--accent2)}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#141722,#0f1117);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:18px;margin:0}
+header h1 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+nav{display:flex;gap:6px;margin-left:auto}
+nav button{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+nav a.ext{display:inline-block;background:var(--panel2);border:1px dashed var(--line);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:14px;text-decoration:none;line-height:normal}
+nav a.ext:hover{color:var(--text);border-color:var(--accent2)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h2 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+input,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:7px 10px;border-radius:8px;font-size:15px;min-width:170px;font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px}
+button.small{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:5px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+button.small:hover{color:var(--text);border-color:var(--accent2)}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+tr.cur td{background:#242a3b}
+.pen{font-weight:600}
+.p0{color:var(--good)}.p1{color:var(--text)}.p2{color:var(--warn)}.p3{color:var(--bad)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kv div{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.kv .k{color:var(--muted);font-size:12px}
+.kv .v{font-size:26px;font-weight:700;line-height:1.25}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;touch-action:none}
+.tip{position:absolute;pointer-events:none;background:#242a3b;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;display:none;z-index:2}
+.tip b{font-size:15px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.src{font-size:13px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+.scroll{max-height:360px;overflow:auto;margin-top:8px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+  <h1>NIKKE 越戰計算機<small>戰力差懲罰試算</small></h1>
+  <nav>
+    <button data-mode="pve" class="active">關卡（PVE）</button>
+    <button data-mode="pvp">競技場（PVP）</button>
+    <a class="ext" href="NIKKE-PVP-解隊助手.html" title="回到競技場解隊助手">解隊助手 ↗</a>
+  </nav>
+</header>
+<main>
+
+<section class="card">
+  <h2>輸入戰力<small>只填一邊也可以；數字只存在瀏覽器本機</small></h2>
+  <div class="row">
+    <label class="f">我方戰力<input id="myCp" inputmode="numeric" autocomplete="off" placeholder="例：2,650,000"></label>
+    <label class="f"><span id="enemyLabel">關卡建議戰力</span><input id="enemyCp" inputmode="numeric" autocomplete="off" placeholder="例：3,252,130"></label>
+    <label class="f">列表間距
+      <select id="stepSel">
+        <option value="ms">依懲罰級距</option>
+        <option value="1">每 1% 戰力差</option>
+        <option value="2">每 2% 戰力差</option>
+        <option value="5">每 5% 戰力差</option>
+      </select>
+    </label>
+    <button class="small" id="swapBtn" title="把我方與對方的戰力互換">互換</button>
+    <button class="small" id="clearBtn">清除</button>
+  </div>
+  <p class="hint" id="modeHint"></p>
+</section>
+
+<section class="card" id="resultCard" hidden>
+  <h2>本場結果</h2>
+  <div class="kv" id="resultKv"></div>
+  <ul id="resultTips"></ul>
+</section>
+
+<div class="grid2">
+  <section class="card" id="byMineCard" hidden>
+    <h2 id="byMineTitle"></h2>
+    <table><thead><tr><th id="byMineHead"></th><th>戰力差</th><th>懲罰</th><th>屬性剩</th></tr></thead><tbody id="byMineBody"></tbody></table>
+    <p class="hint" id="byMineHint"></p>
+  </section>
+  <section class="card" id="byEnemyCard" hidden>
+    <h2 id="byEnemyTitle"></h2>
+    <table><thead><tr><th>我方戰力</th><th>戰力差</th><th>懲罰</th><th>屬性剩</th></tr></thead><tbody id="byEnemyBody"></tbody></table>
+    <p class="hint" id="byEnemyHint"></p>
+  </section>
+</div>
+
+<section class="card">
+  <h2 id="chartTitle">懲罰曲線<small>橫軸戰力差、縱軸屬性懲罰；滑過曲線看任一點的數值</small></h2>
+  <div class="chart">
+    <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="戰力差對屬性懲罰的曲線"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+  <details id="fullTable"><summary>展開完整對照表</summary><div class="scroll"><table><thead><tr><th>戰力差</th><th>懲罰</th><th>屬性剩</th></tr></thead><tbody id="fullBody"></tbody></table></div></details>
+</section>
+
+<section class="card">
+  <h2>面板換算<small>選填：看懲罰後的實際數值</small></h2>
+  <div class="row">
+    <label class="f">套用懲罰 %<input id="penIn" inputmode="decimal" autocomplete="off" placeholder="自動帶入本場結果"></label>
+    <label class="f">面板攻擊力<input id="atkIn" inputmode="numeric" autocomplete="off" placeholder="例：132,495"></label>
+    <label class="f">面板 HP<input id="hpIn" inputmode="numeric" autocomplete="off" placeholder="例：3,195,278"></label>
+    <label class="f">面板防禦力<input id="defIn" inputmode="numeric" autocomplete="off"></label>
+    <label class="f">敵方防禦力（選填）<input id="edefIn" inputmode="numeric" autocomplete="off" placeholder="例：53,000"></label>
+  </div>
+  <ul id="statOut"></ul>
+  <p class="hint">懲罰同時扣攻擊、防禦、HP 的面板值（進戰值 = 面板 × (1 − 懲罰)）。傷害以「攻擊 − 敵方防禦」為基礎，進戰攻擊低於敵方防禦時只會打出最低傷害（畫面顯示 1）。</p>
+</section>
+
+<section class="card">
+  <h2>規則說明與來源<small>社群實測資料，非官方公式；查核日期 2026-11-30</small></h2>
+  <p><b>戰力差怎麼算：</b>戰力差 = (對方戰力 − 我方戰力) ÷ 對方戰力。關卡用「建議戰力」，競技場用「對手戰力」（以較高的一方為分母）。我方不低於對方時沒有懲罰。</p>
+  <p><b>關卡（PVE）</b></p>
+  <ul>
+    <li>只要低於建議戰力就有懲罰：差 0.01% 就扣 5%，之後隨差距增加，49.81% 時 77.1%，49.91% 起跳到 90%（nikke.gg 的計算器把這格視為「每發只打 1 點」的懸崖）。</li>
+    <li>對照表每 0.1% 一格、0.01%～49.91% 共 500 格（加上 0% 那列共 501 列），套用方式是階梯式：取不超過自己戰力差的最高一格（nikke.gg 的說明）。本頁內建 Prydwen 的表，nikke.gg 計算器的數字與它一致（例：10.01% → 35.14%、15.01% → 42.01%、18.51% → 45.8%）；原始出處是同一份玩家整理的 Google 試算表，現已不存在。</li>
+    <li>適用：主線（一般／困難）、部落塔、失落區域、劇情活動。不適用：EX 戰、模擬室、攔截戰、共鬥。</li>
+    <li>懲罰扣的是攻擊、防禦、HP 的面板值，所以輸出變低、承受傷害也變多。TapTap 玩家的 31-32 關實測：差 45.85%（表上 73.1%），面板 HP 3,195,278 進戰只剩 859,530、攻擊 132,495 只剩 35,641，都是 ×(1 − 73.1%)。</li>
+  </ul>
+  <p><b>競技場（PVP）</b></p>
+  <ul>
+    <li>戰力差 15.4% 以內無懲罰（我方戰力 ≥ 對方 × 0.846 即安全）。超過門檻的瞬間扣 20%，之後線性增加，上限 90%。</li>
+    <li>線性段的斜率是從 nikke.gg 與 Prydwen 的「PvP Stat Penalty」圖讀出來的：每多 1% 戰力差加約 2.8%，約 40.4% 時到頂；文字資料只寫「20% 起線性增加、上限 90%」，所以 20%～90% 之間的數字是近似值。</li>
+    <li>NIKKE Synergy 的例子：對方 145,267 × 0.846 = 122,895.882，我方 122,897 無懲罰、122,894 有懲罰。</li>
+    <li>有日本玩家（X）主張競技場超過門檻後套用的是關卡表（15.41% 就扣 42.56%）；Prydwen、nikke.gg、NIKKE Synergy 三處一致寫 20% 起，本工具採後者。</li>
+    <li>nikke.gg 另提到：戰力差大到有懲罰時，射擊目標的規則會變得不穩定。第三方指南（topuplist）稱冠軍競技場沒有戰力懲罰、等級鎖 400，未經官方資料證實。</li>
+  </ul>
+  <p class="src"><b>來源：</b>
+    <a href="https://www.prydwen.gg/nikke/guides/stage-penalty" target="_blank" rel="noopener">Prydwen：Stage penalty</a>（2024-02-14，含完整對照表）、
+    <a href="https://www.prydwen.gg/nikke/guides/pvp-mechanics" target="_blank" rel="noopener">Prydwen：PvP Arena Mechanics</a>（Info #18，原始出處為 NGA 的 PVP 攻略）、
+    <a href="https://nikke.gg/combat-power-deficit-penalty-calculator/" target="_blank" rel="noopener">nikke.gg：CP Deficit Penalty Calculator</a>（階梯式套用、懸崖說明）、
+    <a href="https://nikke.gg/arena-mechanics/" target="_blank" rel="noopener">nikke.gg：Arena Mechanics</a>（2025-01-22，84.6%／20%～90% 與曲線圖）、
+    <a href="https://nikke.gg/combat-power-cp" target="_blank" rel="noopener">nikke.gg：Combat Power</a>（2026-08-26，適用模式）、
+    <a href="https://github.com/whykusanagi/nikke_deficit_calculator" target="_blank" rel="noopener">whykusanagi：nikke_deficit_calculator</a>（501 筆資料集；其中 9.21%～15.61% 這 65 格比 Prydwen 高、最多差 2.16 個百分點，其餘相同，本頁不採用那一段）、
+    <a href="https://nikke-synergy.com/arena-guide_en" target="_blank" rel="noopener">NIKKE Synergy：Arena Guide 第 6 節</a>（2026-11-17，×0.846 邊界例）、
+    <a href="https://www.taptap.cn/moment/763403282562420274" target="_blank" rel="noopener">TapTap：越戰（31-32 關實測）</a>（2026-01-22）。
+  </p>
+</section>
+
+</main>
+<script>
+(function(){
+'use strict';
+/* 關卡懲罰表：第 k 格的戰力差 = 0.01% + 0.1% × k（k = 0..499），值為屬性懲罰 %。
+   資料與 Prydwen Stage penalty 頁、whykusanagi 的 cp_deficit_stat_penalty_data.csv 相同。 */
+var PVE_PEN=[5,5.51,6.01,6.51,7.01,7.5,7.99,8.48,8.95,9.43,9.9,10.37,10.83,11.29,11.74,12.19,12.64,13.08,13.52,13.95,14.38,14.81,15.23,15.65,16.06,16.47,16.87,17.27,17.66,18.06,18.44,18.83,19.21,19.58,19.95,20.32,20.68,21.04,21.39,21.74,22.08,22.42,22.76,23.09,23.42,23.75,24.07,24.38,24.69,25,25.3,25.6,25.9,26.19,26.47,26.76,27.03,27.31,27.58,27.84,28.1,28.36,28.61,28.86,29.1,29.34,29.58,29.81,30.04,30.26,30.48,30.7,30.91,31.11,31.31,31.51,31.71,31.9,32.08,32.26,32.44,32.61,32.78,32.94,33.1,33.26,33.41,33.56,33.7,33.84,33.98,34.11,34.23,34.36,34.47,34.59,34.7,34.8,34.9,35,35.14,35.28,35.41,35.55,35.69,35.83,35.96,36.1,36.24,36.38,36.51,36.65,36.79,36.93,37.06,37.2,37.34,37.48,37.61,37.75,37.89,38.03,38.16,38.3,38.44,38.58,38.71,38.85,38.99,39.13,39.26,39.4,39.54,39.68,39.81,39.95,40.09,40.23,40.36,40.5,40.64,40.78,40.91,41.05,41.19,41.33,41.46,41.6,41.74,41.88,42.01,42.15,42.29,42.43,42.56,42.7,42.84,43,43.1,43.2,43.3,43.4,43.5,43.6,43.7,43.8,43.9,44,44.1,44.2,44.3,44.4,44.5,44.6,44.7,44.8,44.9,45,45.1,45.2,45.3,45.4,45.5,45.6,45.7,45.8,45.9,46,46.1,46.2,46.3,46.4,46.5,46.6,46.7,46.8,46.9,47,47.1,47.2,47.3,47.4,47.5,47.6,47.7,47.8,47.9,48,48.1,48.2,48.3,48.4,48.5,48.6,48.7,48.8,48.9,49,49.1,49.2,49.3,49.4,49.5,49.6,49.7,49.8,49.9,50,50.1,50.2,50.3,50.4,50.5,50.6,50.7,50.8,50.9,51,51.1,51.2,51.3,51.4,51.5,51.6,51.7,51.8,51.9,52,52.1,52.2,52.3,52.4,52.5,52.6,52.7,52.8,52.9,53,53.1,53.2,53.3,53.4,53.5,53.6,53.7,53.8,53.9,54,54.1,54.2,54.3,54.4,54.5,54.6,54.7,54.8,54.9,55,55.1,55.2,55.3,55.4,55.5,55.6,55.7,55.8,55.9,56,56.1,56.2,56.3,56.4,56.5,56.6,56.7,56.8,56.9,57,57.1,57.2,57.3,57.4,57.5,57.6,57.7,57.8,57.9,58,58.1,58.2,58.3,58.4,58.5,58.6,58.7,58.8,58.9,59,59.1,59.2,59.3,59.4,59.5,59.6,59.7,59.8,59.9,60,60.1,60.2,60.3,60.4,60.5,60.6,60.7,60.8,60.9,61,61.1,61.2,61.3,61.4,61.5,61.6,61.7,61.8,61.9,62,62.1,62.2,62.3,62.4,62.5,62.6,62.7,62.8,62.9,63,63.1,63.2,63.3,63.4,63.5,63.6,63.7,63.8,63.9,64,64.1,64.2,64.3,64.4,64.5,64.6,64.7,64.8,64.9,65,65.1,65.2,65.3,65.4,65.5,65.6,65.7,65.8,65.9,66,66.1,66.2,66.3,66.4,66.5,66.6,66.7,66.8,66.9,67,67.1,67.2,67.3,67.4,67.5,67.6,67.7,67.8,67.9,68,68.1,68.2,68.3,68.4,68.5,68.6,68.7,68.8,68.9,69,69.1,69.2,69.3,69.4,69.5,69.6,69.7,69.8,69.9,70,70.1,70.2,70.3,70.4,70.5,70.6,70.7,70.8,70.9,71,71.1,71.2,71.3,71.4,71.5,71.6,71.7,71.8,71.9,72,72.1,72.2,72.3,72.4,72.5,72.6,72.7,72.8,72.9,73,73.1,73.2,73.3,73.4,73.5,73.6,73.7,73.8,73.9,74,74.1,74.2,74.3,74.4,74.5,74.6,74.7,74.8,74.9,75,75.1,75.2,75.3,75.4,75.5,75.6,75.7,75.8,75.9,76,76.1,76.2,76.3,76.4,76.5,76.6,76.7,76.8,76.9,77,77.1,90];
+var PVE_D0=0.01,PVE_STEP=0.1,PVE_CLIFF=49.91,PVE_CLIFF_PEN=90;
+/* 競技場：15.4% 以內 0；超過即 20%，每多 1% 加 2.8%（圖讀值），90% 封頂（約 40.4%）。 */
+var PVP_T=15.4,PVP_P0=20,PVP_K=2.8,PVP_MAX=90,PVP_RATIO=0.846;
+var PVP_DMAX=PVP_T+(PVP_MAX-PVP_P0)/PVP_K;
+var LS='nikkeCpPenalty.v1';
+
+function pveDeficitAt(k){return +(PVE_D0+PVE_STEP*k).toFixed(2);}
+function pvePenalty(d){
+  if(!(d>0))return 0;
+  if(d>=PVE_CLIFF)return PVE_CLIFF_PEN;
+  var k=Math.floor((d-PVE_D0)/PVE_STEP+1e-9);
+  if(k<0)k=0;
+  if(k>=PVE_PEN.length)k=PVE_PEN.length-1;
+  return PVE_PEN[k];
+}
+function pvpPenalty(d){
+  if(!(d>PVP_T))return 0;
+  return Math.min(PVP_MAX,PVP_P0+PVP_K*(d-PVP_T));
+}
+var mode='pve';
+function penalty(d){return mode==='pve'?pvePenalty(d):pvpPenalty(d);}
+function deficitOf(mine,enemy){return enemy>0?Math.max(0,(enemy-mine)/enemy*100):0;}
+
+/* 懲罰級距列：cmp 說明條件方向。le＝無懲罰的上界、gt＝剛跨過門檻、ge＝達到該格起 */
+function milestones(){
+  var out=[];
+  if(mode==='pve'){
+    out.push({p:0,d:0,cmp:'le'});
+    out.push({p:PVE_PEN[0],d:PVE_D0,cmp:'gt'});
+    var targets=[10,15,20,25,30,35,40,45,50,55,60,65,70,75,77.1,90];
+    for(var i=0;i<targets.length;i++){
+      var k=-1;
+      for(var j=0;j<PVE_PEN.length;j++){if(PVE_PEN[j]>=targets[i]-1e-9){k=j;break;}}
+      if(k<0)continue;
+      out.push({p:PVE_PEN[k],d:pveDeficitAt(k),cmp:'ge'});
+    }
+  }else{
+    out.push({p:0,d:PVP_T,cmp:'le'});
+    out.push({p:PVP_P0,d:PVP_T,cmp:'gt'});
+    for(var p=30;p<=PVP_MAX;p+=10){
+      out.push({p:p,d:PVP_T+(p-PVP_P0)/PVP_K,cmp:'ge'});
+    }
+  }
+  return out;
+}
+function stepRows(step){
+  var out=[];
+  for(var d=step;d<=50+1e-9;d+=step){out.push({p:penalty(d),d:+d.toFixed(2),cmp:'eq'});}
+  return out;
+}
+/* 要讓懲罰不超過 pTarget，對手戰力 E 時我方至少要多少 */
+function minCpFor(E,pTarget){
+  if(mode==='pve'){
+    if(pTarget<PVE_PEN[0]-1e-9)return E;
+    var k=-1;
+    for(var j=0;j<PVE_PEN.length;j++){if(PVE_PEN[j]<=pTarget+1e-9)k=j;else break;}
+    if(k<0)return E;
+    if(k+1>=PVE_PEN.length)return 0;
+    return floorE(E*(1-pveDeficitAt(k+1)/100))+1;
+  }
+  if(pTarget<PVP_P0-1e-9)return ceilE(E*PVP_RATIO);
+  if(pTarget>=PVP_MAX-1e-9)return 0;
+  var dMax=PVP_T+(pTarget-PVP_P0)/PVP_K;
+  return ceilE(E*(1-dMax/100));
+}
+/* 浮點誤差保護：4326.000000000001 要當成 4326 */
+function ceilE(x){return Math.ceil(x-1e-9);}
+function floorE(x){return Math.floor(x+1e-9);}
+
+function $(s){return document.querySelector(s);}
+function fmt(n){return Math.round(n).toLocaleString('en-US');}
+function fmtP(p){return (Math.round(p*100)/100).toFixed(2).replace(/\.?0+$/,'')+'%';}
+function fmtD(d){return d>0&&d<0.005?'< 0.01%':fmtP(d);}
+function penClass(p){return p<=0?'p0':p<30?'p1':p<60?'p2':'p3';}
+function parseNum(s){var t=String(s||'').replace(/[^0-9.]/g,'');var n=parseFloat(t);return isFinite(n)&&n>0?n:0;}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function td(text,cls){var e=el('td',cls,text);return e;}
+
+var state={mode:'pve',myCp:'',enemyCp:'',step:'ms',atk:'',hp:'',def:'',edef:'',pen:'',penAuto:true};
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(LS)||'{}');for(var k in s)if(k in state)state[k]=s[k];}catch(e){}
+  mode=state.mode==='pvp'?'pvp':'pve';
+  $('#myCp').value=state.myCp?fmt(parseNum(state.myCp)):'';
+  $('#enemyCp').value=state.enemyCp?fmt(parseNum(state.enemyCp)):'';
+  $('#stepSel').value=state.step||'ms';
+  $('#atkIn').value=state.atk?fmt(parseNum(state.atk)):'';
+  $('#hpIn').value=state.hp?fmt(parseNum(state.hp)):'';
+  $('#defIn').value=state.def?fmt(parseNum(state.def)):'';
+  $('#edefIn').value=state.edef?fmt(parseNum(state.edef)):'';
+  if(!state.penAuto)$('#penIn').value=state.pen||'';
+}
+function save(){
+  state.mode=mode;
+  state.myCp=$('#myCp').value;state.enemyCp=$('#enemyCp').value;state.step=$('#stepSel').value;
+  state.atk=$('#atkIn').value;state.hp=$('#hpIn').value;state.def=$('#defIn').value;state.edef=$('#edefIn').value;
+  state.pen=$('#penIn').value;
+  try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}
+}
+
+var cur=null; /* 本場：{M,E,d,p} */
+function render(){
+  var M=parseNum($('#myCp').value),E=parseNum($('#enemyCp').value);
+  var pve=mode==='pve';
+  var who=pve?'關卡':'對方';
+  $('#enemyLabel').textContent=pve?'關卡建議戰力':'對方戰力';
+  $('#modeHint').textContent=pve
+    ?'關卡模式：低於建議戰力就有懲罰（0.01% 起扣 5%），適用主線、部落塔、失落區域、劇情活動。'
+    :'競技場模式：戰力差 15.4% 以內無懲罰（我方 ≥ 對方 × 0.846），超過即 20% 起線性增加到 90%。';
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('active',b.dataset.mode===mode);});
+
+  cur=null;
+  if(M&&E){
+    var d=deficitOf(M,E),p=penalty(d);
+    cur={M:M,E:E,d:d,p:p};
+  }
+  renderResult(who);
+  renderByMine(M,who);
+  renderByEnemy(E,who);
+  drawChart();
+  renderFull();
+  renderStats();
+}
+
+function renderResult(who){
+  var card=$('#resultCard');
+  if(!cur){card.hidden=true;return;}
+  card.hidden=false;
+  var kv=$('#resultKv');kv.textContent='';
+  function box(k,v,cls){var b=el('div');b.appendChild(el('div','k',k));b.appendChild(el('div','v '+(cls||''),v));kv.appendChild(b);}
+  var pve=mode==='pve';
+  box('戰力差',fmtD(cur.d)+(cur.d<=0?'（我方不低於'+who+'）':''));
+  box('屬性懲罰',fmtP(cur.p),penClass(cur.p));
+  box('屬性剩餘',fmtP(100-cur.p));
+  box('我方 ÷ '+who,fmtP(cur.M/cur.E*100));
+  var tips=$('#resultTips');tips.textContent='';
+  var safe=minCpFor(cur.E,0);
+  if(cur.p<=0){
+    tips.appendChild(el('li',null,pve
+      ?'沒有懲罰。'+who+'戰力超過我方（'+fmt(cur.M)+'）才會開始扣。'
+      :'沒有懲罰。對方戰力超過 '+fmt(Math.floor(cur.M/PVP_RATIO))+'（我方 ÷ 0.846）才會開始扣。'));
+  }else{
+    tips.appendChild(el('li',null,'無懲罰需要我方戰力 ≥ '+fmt(safe)+'（還差 '+fmt(safe-cur.M)+'）'+(pve?'':'，即對方 × 0.846')+'。'));
+    var ms=milestones().filter(function(r){return r.p>0&&r.p<cur.p-1e-9;});
+    ms=ms.slice(-3).reverse();
+    for(var i=0;i<ms.length;i++){
+      var need=minCpFor(cur.E,ms[i].p);
+      if(need>=safe)continue;
+      tips.appendChild(el('li',null,'要把懲罰壓到 '+fmtP(ms[i].p)+' 以內：我方戰力 ≥ '+fmt(need)+'（還差 '+fmt(need-cur.M)+'）。'));
+    }
+    if(pve&&cur.d>=PVE_CLIFF)tips.appendChild(el('li','p3','已超過 49.91% 的懸崖：nikke.gg 的說法是每發只打 1 點傷害。'));
+    if(!pve&&cur.d>=PVP_DMAX)tips.appendChild(el('li','p3','已到 90% 上限。'));
+  }
+  $('#penIn').placeholder=fmtP(cur.p);
+}
+
+function rowsFor(){
+  var step=$('#stepSel').value;
+  return step==='ms'?milestones():stepRows(parseFloat(step));
+}
+function condMine(r,M){
+  /* 以我方戰力 M 為準，列對方戰力的條件 */
+  var pve=mode==='pve';
+  if(r.cmp==='le')return pve?'≤ '+fmt(M):'≤ '+fmt(floorE(M/PVP_RATIO));
+  if(r.cmp==='gt')return pve?'> '+fmt(M):'> '+fmt(floorE(M/PVP_RATIO));
+  if(r.cmp==='ge')return '≥ '+fmt(ceilE(M/(1-r.d/100)));
+  return '≈ '+fmt(M/(1-r.d/100));
+}
+function condEnemy(r,E){
+  var pve=mode==='pve';
+  if(r.cmp==='le')return pve?'≥ '+fmt(E):'≥ '+fmt(ceilE(E*PVP_RATIO));
+  if(r.cmp==='gt')return pve?'< '+fmt(E):'< '+fmt(ceilE(E*PVP_RATIO));
+  if(r.cmp==='ge')return '≤ '+fmt(floorE(E*(1-r.d/100)));
+  return '≈ '+fmt(E*(1-r.d/100));
+}
+function dText(r){
+  if(r.cmp==='le')return mode==='pve'?'0%':'≤ '+fmtP(PVP_T);
+  if(r.cmp==='gt')return mode==='pve'?'> 0%':'> '+fmtP(PVP_T);
+  return fmtP(r.d);
+}
+function isCurRow(rows,i){
+  if(!cur)return false;
+  var r=rows[i],n=rows[i+1];
+  var d=cur.d;
+  if(r.cmp==='le')return d<=r.d+1e-9;
+  /* gt 列從上一列（無懲罰上界）之後開始：關卡 > 0%、競技場 > 15.4% */
+  if(r.cmp==='gt'){var lo=i>0?rows[i-1].d:r.d;var hi=n?n.d:Infinity;return d>lo+1e-9&&d<hi-1e-9;}
+  if(r.cmp==='ge'){var hi2=n?n.d:Infinity;return d>=r.d-1e-9&&d<hi2-1e-9;}
+  if(r.cmp==='eq'){var hi3=n?n.d:Infinity;return d>=r.d-1e-9&&d<hi3-1e-9;}
+  return false;
+}
+function fillTable(body,rows,condFn,base){
+  body.textContent='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i],tr=el('tr');
+    if(isCurRow(rows,i))tr.className='cur';
+    tr.appendChild(td(condFn(r,base)));
+    tr.appendChild(td(dText(r)));
+    tr.appendChild(td(fmtP(r.p),'pen '+penClass(r.p)));
+    tr.appendChild(td(fmtP(100-r.p)));
+    body.appendChild(tr);
+  }
+}
+function renderByMine(M,who){
+  var card=$('#byMineCard');
+  if(!M){card.hidden=true;return;}
+  card.hidden=false;
+  $('#byMineTitle').textContent='我方 '+fmt(M)+'：越戰到多少'+who+'戰力會有多少懲罰';
+  $('#byMineHead').textContent=who+'戰力';
+  fillTable($('#byMineBody'),rowsFor(),condMine,M);
+  $('#byMineHint').textContent=mode==='pve'
+    ?'「≥」代表'+who+'戰力達到該數字起就是這一格的懲罰；懲罰是階梯式，兩格之間維持前一格的值。'
+    :'對方戰力 ≤ 我方 ÷ 0.846 時安全；20% 到 90% 之間為線性近似值。';
+}
+function renderByEnemy(E,who){
+  var card=$('#byEnemyCard');
+  if(!E){card.hidden=true;return;}
+  card.hidden=false;
+  $('#byEnemyTitle').textContent=who+' '+fmt(E)+'：我在多少戰力時會有多少懲罰';
+  fillTable($('#byEnemyBody'),rowsFor(),condEnemy,E);
+  $('#byEnemyHint').textContent=mode==='pve'
+    ?'「≤」代表我方戰力掉到該數字以下就是這一格的懲罰；想無懲罰就要不低於'+who+'戰力。'
+    :'我方戰力 ≥ 對方 × 0.846（'+fmt(Math.ceil(E*PVP_RATIO))+'）就沒有懲罰。';
+}
+
+/* 曲線圖 */
+var CW=760,CH=320,PL=56,PR=16,PT=30,PB=44;
+function xOf(d){return PL+(d/50)*(CW-PL-PR);}
+function yOf(p){return PT+(1-p/100)*(CH-PT-PB);}
+function dOfX(x){return Math.max(0,Math.min(50,(x-PL)/(CW-PL-PR)*50));}
+function svgEl(tag,attrs,text){
+  var e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(var k in attrs)e.setAttribute(k,attrs[k]);
+  if(text!=null)e.textContent=text;
+  return e;
+}
+function drawChart(){
+  var svg=$('#chart');svg.textContent='';
+  $('#chartTitle').firstChild.textContent=mode==='pve'?'關卡懲罰曲線':'競技場懲罰曲線';
+  var p,d;
+  for(p=0;p<=100;p+=20){
+    svg.appendChild(svgEl('line',{x1:PL,x2:CW-PR,y1:yOf(p),y2:yOf(p),stroke:'#2b3040','stroke-width':1}));
+    svg.appendChild(svgEl('text',{x:PL-8,y:yOf(p)+4,'text-anchor':'end',fill:'#9aa3b5','font-size':11},p+'%'));
+  }
+  for(d=0;d<=50;d+=10){
+    svg.appendChild(svgEl('line',{x1:xOf(d),x2:xOf(d),y1:PT,y2:CH-PB,stroke:'#2b3040','stroke-width':1}));
+    svg.appendChild(svgEl('text',{x:xOf(d),y:CH-PB+16,'text-anchor':'middle',fill:'#9aa3b5','font-size':11},d+'%'));
+  }
+  svg.appendChild(svgEl('text',{x:(PL+CW-PR)/2,y:CH-6,'text-anchor':'middle',fill:'#9aa3b5','font-size':11},'戰力差'));
+  svg.appendChild(svgEl('text',{x:PL-8,y:14,'text-anchor':'end',fill:'#9aa3b5','font-size':11},'懲罰'));
+  var pts=[];
+  if(mode==='pve'){
+    pts.push([0,0]);
+    for(var k=0;k<PVE_PEN.length;k++){
+      var dk=pveDeficitAt(k),dn=k+1<PVE_PEN.length?pveDeficitAt(k+1):50;
+      pts.push([dk,PVE_PEN[k]],[dn,PVE_PEN[k]]);
+    }
+  }else{
+    pts=[[0,0],[PVP_T,0],[PVP_T,PVP_P0],[PVP_DMAX,PVP_MAX],[50,PVP_MAX]];
+  }
+  var path='';
+  for(var i=0;i<pts.length;i++)path+=(i?'L':'M')+xOf(pts[i][0]).toFixed(1)+' '+yOf(pts[i][1]).toFixed(1);
+  svg.appendChild(svgEl('path',{d:path,fill:'none',stroke:'#4fc3f7','stroke-width':2,'stroke-linejoin':'round'}));
+  if(mode==='pve'){
+    svg.appendChild(svgEl('text',{x:xOf(PVE_CLIFF)-6,y:yOf(90)-8,'text-anchor':'end',fill:'#9aa3b5','font-size':11},'49.91% 起 90%'));
+  }else{
+    svg.appendChild(svgEl('text',{x:xOf(PVP_T)+6,y:yOf(PVP_P0)+16,fill:'#9aa3b5','font-size':11},'15.4% 門檻 → 20%'));
+    svg.appendChild(svgEl('text',{x:xOf(PVP_DMAX)+6,y:yOf(PVP_MAX)+16,fill:'#9aa3b5','font-size':11},'約 '+fmtP(PVP_DMAX)+' 到頂 90%'));
+  }
+  var hair=svgEl('line',{id:'hair',x1:0,x2:0,y1:PT,y2:CH-PB,stroke:'#9aa3b5','stroke-width':1,visibility:'hidden'});
+  svg.appendChild(hair);
+  var hdot=svgEl('circle',{id:'hdot',cx:0,cy:0,r:5,fill:'#4fc3f7',stroke:'#0f1117','stroke-width':2,visibility:'hidden'});
+  svg.appendChild(hdot);
+  if(cur){
+    var cd=Math.min(50,cur.d);
+    svg.appendChild(svgEl('circle',{cx:xOf(cd),cy:yOf(cur.p),r:7,fill:'#ffb347',stroke:'#0f1117','stroke-width':2}));
+    svg.appendChild(svgEl('text',{x:xOf(cd)+(cd>40?-12:12),y:yOf(cur.p)-12,'text-anchor':cd>40?'end':'start',fill:'#e8eaf0','font-size':12,'font-weight':600},'本場 '+fmtP(cur.d)+' → '+fmtP(cur.p)));
+  }
+}
+function chartHover(ev){
+  var svg=$('#chart'),rect=svg.getBoundingClientRect();
+  var x=(ev.clientX-rect.left)/rect.width*CW;
+  if(x<PL||x>CW-PR){chartLeave();return;}
+  var d=dOfX(x),p=penalty(d);
+  var hair=$('#hair'),hdot=$('#hdot');
+  hair.setAttribute('x1',xOf(d));hair.setAttribute('x2',xOf(d));hair.setAttribute('visibility','visible');
+  hdot.setAttribute('cx',xOf(d));hdot.setAttribute('cy',yOf(p));hdot.setAttribute('visibility','visible');
+  var tip=$('#tip');tip.textContent='';
+  var b=el('b',null,'懲罰 '+fmtP(p));
+  tip.appendChild(b);
+  tip.appendChild(el('div',null,'戰力差 '+fmtP(d)+'（屬性剩 '+fmtP(100-p)+'）'));
+  var M=parseNum($('#myCp').value),E=parseNum($('#enemyCp').value);
+  if(M)tip.appendChild(el('div',null,(mode==='pve'?'關卡':'對方')+'戰力 ≈ '+fmt(M/(1-d/100))));
+  if(E)tip.appendChild(el('div',null,'我方戰力 ≈ '+fmt(E*(1-d/100))));
+  tip.style.display='block';
+  var wrap=svg.parentNode,wr=wrap.getBoundingClientRect();
+  var left=ev.clientX-wr.left+14,top=ev.clientY-wr.top-10;
+  if(left+tip.offsetWidth>wr.width-4)left=ev.clientX-wr.left-tip.offsetWidth-14;
+  tip.style.left=left+'px';tip.style.top=Math.max(0,top)+'px';
+}
+function chartLeave(){
+  $('#hair').setAttribute('visibility','hidden');
+  $('#hdot').setAttribute('visibility','hidden');
+  $('#tip').style.display='none';
+}
+var fullDone='';
+function renderFull(){
+  var det=$('#fullTable');
+  if(!det.open||fullDone===mode)return;
+  fullDone=mode;
+  var body=$('#fullBody');body.textContent='';
+  var rows=[];
+  if(mode==='pve'){
+    rows.push({d:'0%',p:0});
+    for(var k=0;k<PVE_PEN.length;k++)rows.push({d:fmtP(pveDeficitAt(k)),p:PVE_PEN[k]});
+  }else{
+    rows.push({d:'≤ 15.4%',p:0});
+    for(var d=15.5;d<=41;d+=0.5)rows.push({d:fmtP(d),p:pvpPenalty(d)});
+  }
+  for(var i=0;i<rows.length;i++){
+    var tr=el('tr');
+    tr.appendChild(td(rows[i].d));
+    tr.appendChild(td(fmtP(rows[i].p),'pen '+penClass(rows[i].p)));
+    tr.appendChild(td(fmtP(100-rows[i].p)));
+    body.appendChild(tr);
+  }
+}
+
+function renderStats(){
+  var out=$('#statOut');out.textContent='';
+  var pIn=$('#penIn');
+  var p=parseFloat(String(pIn.value).replace(/[^0-9.]/g,''));
+  if(!isFinite(p)){p=cur?cur.p:NaN;}
+  if(!isFinite(p)){out.appendChild(el('li','src','先在上方填兩邊的戰力，或直接填要套用的懲罰 %。'));return;}
+  p=Math.max(0,Math.min(100,p));
+  var mul=1-p/100;
+  var atk=parseNum($('#atkIn').value),hp=parseNum($('#hpIn').value),def=parseNum($('#defIn').value),edef=parseNum($('#edefIn').value);
+  out.appendChild(el('li',null,'套用懲罰 '+fmtP(p)+'：面板 × '+(Math.round(mul*10000)/10000)));
+  if(atk){
+    var a2=atk*mul;
+    var li=el('li',null,'攻擊力 '+fmt(atk)+' → 進戰 '+fmt(a2));
+    if(edef){
+      var diff=a2-edef;
+      li.textContent+='；減去敵方防禦 '+fmt(edef)+' = '+fmt(diff);
+      if(diff<=0){
+        var need=edef/mul;
+        li.textContent+='（攻擊不及防禦，只打最低傷害；面板攻擊要達 '+fmt(need)+'、還差 '+fmt(need-atk)+'）';
+        li.className='p3';
+      }
+    }
+    out.appendChild(li);
+  }
+  if(hp)out.appendChild(el('li',null,'HP '+fmt(hp)+' → 進戰 '+fmt(hp*mul)));
+  if(def)out.appendChild(el('li',null,'防禦力 '+fmt(def)+' → 進戰 '+fmt(def*mul)));
+}
+
+function onNumBlur(ev){var n=parseNum(ev.target.value);ev.target.value=n?fmt(n):'';}
+['#myCp','#enemyCp','#atkIn','#hpIn','#defIn','#edefIn'].forEach(function(s){
+  var e=$(s);
+  e.addEventListener('input',function(){save();render();});
+  e.addEventListener('blur',onNumBlur);
+});
+$('#penIn').addEventListener('input',function(){state.penAuto=!$('#penIn').value;save();renderStats();});
+$('#stepSel').addEventListener('change',function(){save();render();});
+$('#swapBtn').addEventListener('click',function(){
+  var a=$('#myCp').value;$('#myCp').value=$('#enemyCp').value;$('#enemyCp').value=a;save();render();
+});
+$('#clearBtn').addEventListener('click',function(){
+  ['#myCp','#enemyCp','#atkIn','#hpIn','#defIn','#edefIn','#penIn'].forEach(function(s){$(s).value='';});
+  state.penAuto=true;save();render();
+});
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){mode=b.dataset.mode;save();render();});
+});
+$('#fullTable').addEventListener('toggle',renderFull);
+var chart=$('#chart');
+chart.addEventListener('pointermove',chartHover);
+chart.addEventListener('pointerdown',chartHover);
+chart.addEventListener('pointerleave',chartLeave);
+
+load();
+render();
+})();
+</script>
+</body>
+</html>

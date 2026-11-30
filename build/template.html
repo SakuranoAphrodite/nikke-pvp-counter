@@ -20,6 +20,9 @@ header h1 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:8p
 nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 nav button,.seg button{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:14px}
 nav button.active,.seg button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+/* 連到同資料夾的其他工具（越戰計算機），外觀同分頁按鈕、顏色淡一點以示是外連 */
+nav a.ext{display:inline-block;background:var(--panel2);border:1px dashed var(--line);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:14px;text-decoration:none;line-height:normal}
+nav a.ext:hover{color:var(--text);border-color:var(--accent2)}
 .jump-nav{display:flex;align-items:center;gap:6px;width:100%;overflow-x:auto;padding:2px 0 3px;scrollbar-width:thin}
 .jump-nav:empty{display:none}
 .jump-nav .jump-label{color:var(--muted);font-size:12px;white-space:nowrap;margin-right:2px}
@@ -247,6 +250,7 @@ details.mods summary{color:var(--muted)}
     <button data-tab="sp">特殊競技場</button>
     <button data-tab="roster">我的角色庫 <span id="ownedCount" class="badge"></span></button>
     <button data-tab="help">說明</button>
+    <a class="ext" href="NIKKE-越戰計算機.html" target="_blank" rel="noopener" title="戰力差懲罰試算（另開分頁）">越戰計算機 ↗</a>
   </nav>
   <div class="jump-nav" id="jumpNav" aria-label="頁面區塊快速導覽"></div>
 </header>
