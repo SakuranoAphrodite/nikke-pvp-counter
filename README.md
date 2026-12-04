@@ -92,7 +92,7 @@
 | `build/data/templates-community.json` | `build/community_templates.py` 把上面的隊伍轉成的 36 個模板（名稱標「（社群）」） |
 | `build/data/prydwen-raw.json` → `prydwen-pvp.json` | Prydwen 的 PVP 階級表（2026-11-09）。Prydwen 擋程式抓取，raw 檔是用瀏覽器開 PVP 分頁整理的，`prydwen_map.py` 對應成角色 id；出了新角色或 Prydwen 改版後要重抓 raw 檔再跑一次，否則新角色只會有 nikke-deck 的暫代階級。頁面以它為角色的 PVP 階級（上游 arena-planner 的 pvpTier 本來就是各角色加入時抄 Prydwen 的，但沒跟著更新；舊值顯示為「planner X」） |
 | `build/data/nicknames.json` | 角色綽號／別名（白兔、黑兔、偶像阿妮斯、白雪重武、EMT…），搜尋時與正式名一起比對，可自行增補 |
-| `avatars/` | 角色頭像（`build/fetch_avatars.py` 從上游倉庫下載，檔名為角色的 avatarImg 代碼）。圖片為遊戲素材，版權屬 SHIFT UP／Level Infinite，僅作粉絲工具展示 |
+| `avatars/` | 角色頭像，檔名為角色的 avatarImg 代碼。`build/fetch_avatars.py` 先從上游倉庫下載，再把規格不足的（缺檔、寬或高不到 100 px、沒有透明通道：上游作者手裁的白底臉部特寫與從全身立繪裁下的 64×128 窄圖）改抓 dotgg CDN 的遊戲方形頭像（nikke.gg 用的 256×256 透明背景圖，與上游 si_ 素材同一張，圖號＝deckId 去掉前導零）覆蓋；兩邊都沒有的新角色退回 nikke-synergy 的角色圖。圖片為遊戲素材，版權屬 SHIFT UP／Level Infinite，僅作粉絲工具展示 |
 
 資料挖掘模板除了核心角與站位，還記錄這些對局裡「實際開爆裂的核心角」比例（chainRate／chainCore）：例如桑迪珍藏＋拉普拉斯究極英雄＋特蕾娜那一家，77% 的場次由特蕾娜開 B2、桑迪只有 14%，所以只有特蕾娜在軸內時才算這個體系、才套用它的克制統計；桑迪排在前面搶了 B2 時工具會提醒。克制行會附上對位場數與勝率（例如「311 場、我方勝率 82%」）。
 
@@ -102,7 +102,7 @@ arena-stats.json 的每個隊伍另記錄「實際開爆裂的三位」的場次
 
 模板分四層：上游模板、本工具補充、資料挖掘、社群隊伍；更新流程是 `fetch_arena_stats.py --refresh` → `mine_templates.py` → `community_templates.py` → `audit_counters.py` → `build.py`（`--refresh` 只重抓 API 還提供的正規賽季；β 賽季一律來自封存檔，不會被覆蓋）。這條流程有兩種免動手的跑法：
 
-- **自動排程**：`.github/workflows/arena-stats.yml` 每週六早上（台灣 10:00）在 GitHub 上跑一次：先 `build.py --update --strict` 更新角色庫（上游模板、nikke-deck 的新 SSR 與每階充能、nikke.top 逐幀參數）並下載新角色頭像，再抓 nikkeari 重算實戰資料；有新回合或角色資料變了才提交並推到 main，GitHub Pages 幾分鐘後更新，兩邊都沒變就什麼都不動（內容不變時各腳本會保留原資料日期）。nikkeari 抓不到時中止（`--strict`），不會產生只剩封存的縮水資料；角色庫那段抓不到時只警告並還原檔案，實戰資料照常更新。`build.py --strict` 讓 nikke-deck 抓不到、或合併後少了任何一名現有角色時中止並還原：CI 沒有 `data/raw/` 快取，照本機的做法退回快取會把 nikke-deck 補的角色洗掉。跑之前會先確認 index.html 與 template.html 的產出一致，若有人直接改了 index.html 會中止並提示，所以改頁面一律改 `build/template.html`。想立刻跑：Actions 分頁 → 這個 workflow → Run workflow。
+- **自動排程**：`.github/workflows/arena-stats.yml` 每週六早上（台灣 10:00）在 GitHub 上跑一次：先 `build.py --update --strict` 更新角色庫（上游模板、nikke-deck 的新 SSR 與每階充能、nikke.top 逐幀參數）並補齊頭像（上游倉庫，規格不足的改抓 dotgg），再抓 nikkeari 重算實戰資料；有新回合或角色資料變了才提交並推到 main，GitHub Pages 幾分鐘後更新，兩邊都沒變就什麼都不動（內容不變時各腳本會保留原資料日期）。nikkeari 抓不到時中止（`--strict`），不會產生只剩封存的縮水資料；角色庫那段抓不到時只警告並還原檔案，實戰資料照常更新。`build.py --strict` 讓 nikke-deck 抓不到、或合併後少了任何一名現有角色時中止並還原：CI 沒有 `data/raw/` 快取，照本機的做法退回快取會把 nikke-deck 補的角色洗掉。跑之前會先確認 index.html 與 template.html 的產出一致，若有人直接改了 index.html 會中止並提示，所以改頁面一律改 `build/template.html`。想立刻跑：Actions 分頁 → 這個 workflow → Run workflow。
 - **本機一鍵**：雙擊 `更新實戰資料.bat`（同一條流程，跑完自己 commit／push）。角色庫、階級與充能資料的更新仍是 `更新資料.bat`。社群隊伍要新增時直接在 `community-teams.json` 加一筆再跑轉換。社群來源沒給站位的隊伍，轉換時會依序用「冠軍競技場同樣 5 人最常用的排法」→「各角色最常站的位置」→ 粗排來決定順序，說明文字會標示用了哪一種。
 
 ## 哪裡可以找到這類隊伍資料與討論
@@ -134,7 +134,7 @@ arena-stats.json 的每個隊伍另記錄「實際開爆裂的三位」的場次
 python build/build.py --update
 ```
 
-   nikke-deck 補進來的角色會標「新」，繁中名與出場日期取自 `synergy-raw.json`；兩邊都沒有繁中名的角色（例如剛公布、譯名表還沒更新的）可在 `build.py` 的 `NAME_FIX` 手動補，綽號在 `nicknames.json` 補。新角色的頭像上游沒有，執行 `python build/fetch_avatars.py` 會依 `characters.json` 記的 nikke-synergy 角色圖網址下載到 `avatars/`（排程也會跑這一步）。
+   nikke-deck 補進來的角色會標「新」，繁中名與出場日期取自 `synergy-raw.json`；兩邊都沒有繁中名的角色（例如剛公布、譯名表還沒更新的）可在 `build.py` 的 `NAME_FIX` 手動補，綽號在 `nicknames.json` 補。頭像由 `python build/fetch_avatars.py` 補齊（`更新資料.bat` 與排程都會跑這一步）：上游沒有的新角色依 deckId 抓 dotgg CDN 的遊戲方形頭像，dotgg 也沒有時才退回 `characters.json` 記的 nikke-synergy 角色圖網址。
 3. **更新出場日期（nikke-synergy）**：用瀏覽器打開 <https://nikke-synergy.com/index_en>，按 F12 打開 Console，把 `build/synergy_export.js` 整個貼進去執行，會下載 `synergy-raw.json`（網站前端已載入到瀏覽器裡的角色表與譯名表，不含技能文字與圖片）；放到 `build/data/` 後執行下面的指令。不能下載的環境（例如請 Claude 用內建瀏覽器匯出）改用 `build/synergy_receive.py`：先啟動它（`.claude/launch.json` 的 `synergy-receiver`，只聽 localhost:8766），在 Console 設 `window.SYNERGY_RECEIVER = 'http://localhost:8766/save'` 再貼腳本，JSON 會直接寫進 `build/data/synergy-raw.json`。
 
 ```bash

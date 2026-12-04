@@ -43,7 +43,7 @@ jobs:
           echo "rounds=$(python -c "import json;print(json.load(open('build/data/arena-stats.json',encoding='utf-8'))['rounds'])")" >> "$GITHUB_OUTPUT"
 
       # --strict：nikke-deck 抓不到、或合併後少了任何一名現有角色就中止（CI 沒有 data/raw/ 快取，照舊退回快取會把 nikke-deck 補的角色洗掉）。
-      # 這段失敗只警告並還原檔案，後面的實戰資料照常更新。頭像：上游倉庫清單用 GITHUB_TOKEN 呼叫 GitHub API；新角色頭像來自 synergy-raw.json 記的網址。
+      # 這段失敗只警告並還原檔案，後面的實戰資料照常更新。頭像：上游倉庫清單用 GITHUB_TOKEN 呼叫 GitHub API；缺檔或規格不足的改抓 dotgg CDN 的遊戲方形頭像，dotgg 也沒有的新角色才用 synergy-raw.json 記的網址。
       # 內容沒變時 build.py 與 fetch_nikketop.py 會保留原資料日期，所以 changed 只在真的有新資料時為 1。
       - name: 更新角色庫（上游模板、nikke-deck、nikke.top、頭像）
         id: chars

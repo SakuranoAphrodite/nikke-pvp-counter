@@ -882,8 +882,8 @@ const DECK_TIER_OK=/^(SSS|SS|S|A|B|C|D|E)$/; // nikke-deck 的 rank 另有 N/A�
 function applyPrydwen(chars){ for(const c of chars){ if(c.plannerTier===undefined) c.plannerTier=c.pvpTier; const t=PRYDWEN.tiers&&PRYDWEN.tiers[c.id]; if(t){ c.pvpTier=t; continue; } if(!c.pvpTier){ const u=DECK.units&&DECK.units[c.id]; if(u&&DECK_TIER_OK.test(u.rank||'')){ c.pvpTier=u.rank; c.tierSrc='deck'; } } } }
 applyPrydwen(CHARACTERS);
 const namesOf=c=>[c.name['zh-TW'],c.name['zh-CN'],c.name.en,c.name.ja,c.id].concat(NICK[c.id]||[]);
-/* 頭像：avatars/<avatarImg>.webp（來自上游倉庫），缺檔時自動隱藏 */
-const avatar=(id,cls)=>{ const c=byId[id]; const f=c&&(c.avatarFile||(c.avatarImg&&c.avatarImg+'.webp')); return f?`<img class="av ${cls||''}" src="avatars/${esc(f)}" alt="" loading="lazy" onerror="this.style.display='none'">`:''; }; // 新角色（nikke-deck 補的）用 avatarFile，由 fetch_avatars.py 下載
+/* 頭像：avatars/<avatarImg>.webp（fetch_avatars.py 下載：上游倉庫的檔，規格不足的改抓 dotgg 的遊戲方形頭像）；載入失敗時退回 avatarFile（nikke-synergy 的角色圖，只有上游與 dotgg 都沒有的新角色才有），再失敗就隱藏 */
+const avatar=(id,cls)=>{ const c=byId[id]; const f=c&&(c.avatarImg?c.avatarImg+'.webp':c.avatarFile); if(!f) return ''; const alt=c.avatarFile&&c.avatarFile!==f?` data-alt="avatars/${esc(c.avatarFile)}"`:''; return `<img class="av ${cls||''}" src="avatars/${esc(f)}" alt="" loading="lazy"${alt} onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt')}else this.style.display='none'">`; };
 function refsFor(enemyArchs,enemyIds,myArch){
   const eset=new Set(enemyArchs);
   return (REFERENCES.items||[]).filter(it=>{
