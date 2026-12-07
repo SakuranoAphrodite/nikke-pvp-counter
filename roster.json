@@ -127,6 +127,36 @@
     "rapi-red-hood",
     "biscuit"
    ]
+  },
+  {
+   "name": "AKAHA 第 3 隊",
+   "team": [
+    "vesti-tactical-upgrade",
+    "little-mermaid",
+    "liberalio",
+    "nayuta",
+    "neon-vision-eye"
+   ]
+  },
+  {
+   "name": "AKAHA 第 2 隊",
+   "team": [
+    "anis-star",
+    "blanc",
+    "scarlet-goddeath",
+    "centi-treasure",
+    "jackal"
+   ]
+  },
+  {
+   "name": "AKAHA 第 1 隊",
+   "team": [
+    "noah",
+    "helm-treasure",
+    "moran-treasure",
+    "biscuit",
+    "snow-white-heavy-arms"
+   ]
   }
  ],
  "records": [
@@ -197,6 +227,75 @@
     "jackal"
    ],
    "result": "win",
+   "note": "特殊競技場第 1 場"
+  },
+  {
+   "sid": "mx7p99602k6f",
+   "g": 2,
+   "date": "2026-12-03",
+   "mode": "sp",
+   "name": "險勝AKAHA",
+   "enemy": [
+    "vesti-tactical-upgrade",
+    "little-mermaid",
+    "liberalio",
+    "nayuta",
+    "neon-vision-eye"
+   ],
+   "mine": [
+    "helm-treasure",
+    "nayuta",
+    "red-hood",
+    "snow-white-heavy-arms",
+    "centi-treasure"
+   ],
+   "result": "win",
+   "note": "特殊競技場第 3 場"
+  },
+  {
+   "sid": "mx7p99602k6f",
+   "g": 1,
+   "date": "2026-12-03",
+   "mode": "sp",
+   "name": "險勝AKAHA",
+   "enemy": [
+    "anis-star",
+    "blanc",
+    "scarlet-goddeath",
+    "centi-treasure",
+    "jackal"
+   ],
+   "mine": [
+    "anis-star",
+    "blanc",
+    "biscuit",
+    "scarlet-goddeath",
+    "neon-vision-eye"
+   ],
+   "result": "win",
+   "note": "特殊競技場第 2 場"
+  },
+  {
+   "sid": "mx7p99602k6f",
+   "g": 0,
+   "date": "2026-12-03",
+   "mode": "sp",
+   "name": "險勝AKAHA",
+   "enemy": [
+    "noah",
+    "helm-treasure",
+    "moran-treasure",
+    "biscuit",
+    "snow-white-heavy-arms"
+   ],
+   "mine": [
+    "jackal",
+    "laplace-ultimate-hero",
+    "trina",
+    "anis",
+    "soda"
+   ],
+   "result": "loss",
    "note": "特殊競技場第 1 場"
   },
   {
@@ -1985,6 +2084,33 @@
  ],
  "spHistory": [
   {
+   "name": "AKAHA",
+   "date": "2026-12-03",
+   "enemy": [
+    [
+     "noah",
+     "helm-treasure",
+     "moran-treasure",
+     "biscuit",
+     "snow-white-heavy-arms"
+    ],
+    [
+     "anis-star",
+     "blanc",
+     "scarlet-goddeath",
+     "centi-treasure",
+     "jackal"
+    ],
+    [
+     "vesti-tactical-upgrade",
+     "little-mermaid",
+     "liberalio",
+     "nayuta",
+     "neon-vision-eye"
+    ]
+   ]
+  },
+  {
    "name": "想和你看五月晚霞",
    "date": "2026-11-22",
    "enemy": [
@@ -2343,6 +2469,62 @@
    ],
    "results": [
     "win",
+    "win",
+    "win"
+   ]
+  },
+  {
+   "sid": "mx7p99602k6f",
+   "date": "2026-12-03",
+   "name": "險勝AKAHA",
+   "enemy": [
+    [
+     "noah",
+     "helm-treasure",
+     "moran-treasure",
+     "biscuit",
+     "snow-white-heavy-arms"
+    ],
+    [
+     "anis-star",
+     "blanc",
+     "scarlet-goddeath",
+     "centi-treasure",
+     "jackal"
+    ],
+    [
+     "vesti-tactical-upgrade",
+     "little-mermaid",
+     "liberalio",
+     "nayuta",
+     "neon-vision-eye"
+    ]
+   ],
+   "mine": [
+    [
+     "jackal",
+     "laplace-ultimate-hero",
+     "trina",
+     "anis",
+     "soda"
+    ],
+    [
+     "anis-star",
+     "blanc",
+     "biscuit",
+     "scarlet-goddeath",
+     "neon-vision-eye"
+    ],
+    [
+     "helm-treasure",
+     "nayuta",
+     "red-hood",
+     "snow-white-heavy-arms",
+     "centi-treasure"
+    ]
+   ],
+   "results": [
+    "loss",
     "win",
     "win"
    ]
