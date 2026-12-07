@@ -18,10 +18,13 @@
   內容沒變時保留原本的抓取日期，所以重跑不會只因日期而產生 git 變更。
   自動排程：.github/workflows/arena-stats.yml 每週跑一次整條流程，有新回合才提交；本機可雙擊 更新實戰資料.bat。
 
-日誌：列出 API 現行提供的每場賽事（日期、賽季、伺服器、這次納入的回合數、名稱）與各賽季回合數，方便對照 nikkeari 到底給了什麼。
+賽季校正：nikkeari 的賽事是人工建立的，season 欄位偶爾填錯（2026-11-19 開打的 JP 賽事 id 227、229 名稱是「Season 2」、
+  season 卻填 β30）。同一開打日的賽事必屬同一季，所以每場賽事的賽季一律改依「同日多數賽事的 season」（過半才算；該日只有
+  一場就沿用自己的）；被校正的印警告。新舊規則判定本來就依開打日，不受這個欄位影響。
+日誌：列出 API 現行提供的每場賽事（日期、賽季、伺服器、這次納入的回合數、id、名稱）與各賽季回合數，方便對照 nikkeari 到底給了什麼。
   賽季名與開打日矛盾（β 開頭卻在 NEW_RULE_FROM 之後、正規賽季卻在之前、沒有日期）會印警告；在 GitHub Actions 上以 ::warning:: 輸出，
   會顯示在該次執行的摘要頁。arena-stats.json 的 seasons／newRule.seasons 只列這次真的有回合納入統計的賽季：nikkeari 清單裡
-  尚無對局或賽季填錯的賽事（例如 2026-12 出現一筆日期在規則統一後、賽季卻寫 β30 的賽事）不會跑進頁面說明與提交訊息。
+  尚無對局的賽事不會跑進頁面說明與提交訊息。
 
 資料來源與授權：
   nikkeari.cc 為個人粉絲站，資料來自志願玩家提供的截圖；本腳本只讀取其公開 API，請勿高頻呼叫。
@@ -168,10 +171,23 @@ def main():
     all_tours = {t["id"]: t for v in archive.values() for t in v.get("tournaments", [])}
     all_tours.update({t["id"]: t for t in tournaments})
     t_date = {i: t["date"] for i, t in all_tours.items() if t.get("date")}  # 賽事開打日（沒有日期的不收，統一走名稱備援）
-    season_date = {}  # 賽季 -> 最早開打日（排序與新規則判定用）
-    for t in all_tours.values():
+    # 賽季校正：同一開打日的賽事屬同一季，season 欄位與同日多數（過半）不同的改依多數；只有一場的日期沿用自己的。見檔頭說明。
+    tour_season = {i: t.get("season") for i, t in all_tours.items()}  # tournament_id -> 校正後的賽季
+    by_date = {}
+    for i, t in all_tours.items():
         if t.get("date"):
-            season_date[t["season"]] = min(season_date.get(t["season"], "9999"), t["date"])
+            by_date.setdefault(t["date"], []).append(tour_season[i])
+    season_fixed = {}  # tournament_id -> 校正前的賽季（只記有改的；日誌用）
+    for i, t in all_tours.items():
+        labels = by_date.get(t.get("date") or "", [])
+        top = max(set(labels), key=labels.count) if labels else None
+        if len(labels) >= 2 and labels.count(top) * 2 > len(labels) and top != tour_season[i]:
+            season_fixed[i] = tour_season[i]
+            tour_season[i] = top
+    season_date = {}  # 賽季 -> 最早開打日（排序與新規則判定用）
+    for i, t in all_tours.items():
+        if t.get("date"):
+            season_date[tour_season[i]] = min(season_date.get(tour_season[i], "9999"), t["date"])
 
     def is_new_rule(r):
         """這回合是否打在 2026-10-29 攻守目標規則統一之後：依賽事開打日；賽事不在清單或沒有日期時以名稱判斷（β 開頭為舊規則）"""
@@ -223,7 +239,7 @@ def main():
         for r in rounds:  # 每場賽事、每個賽季這次納入了多少回合；賽事不在清單時以回合自帶的 tournament_name（內容即賽季名）歸類
             tid = r.get("tournament_id")
             tour_rounds[tid] = tour_rounds.get(tid, 0) + 1
-            s = all_tours[tid]["season"] if tid in all_tours else (r.get("tournament_name") or "（未知賽季）")
+            s = tour_season[tid] if tid in tour_season else (r.get("tournament_name") or "（未知賽季）")
             season_rounds[s] = season_rounds.get(s, 0) + 1
         stats_list = [arch_sv.get("character_stats", [])]
         if ids:
@@ -313,12 +329,16 @@ def main():
 
     # 日誌：API 現行提供的每場賽事（封存的 β 賽季不列，太多），讓 Actions 紀錄看得出 nikkeari 到底給了哪些賽事、各有幾回合
     warn = (lambda m: print("::warning::" + m)) if os.environ.get("GITHUB_ACTIONS") else (lambda m: print("警告：" + m))
-    print(f"nikkeari 賽事清單（API 現行提供 {len(tournaments)} 場；回合＝這次納入統計的回合數；nikkeari 的賽事名稱通常就是賽季名，所以另印 id）：")
+    print(f"nikkeari 賽事清單（API 現行提供 {len(tournaments)} 場；回合＝這次納入統計的回合數；nikkeari 的賽事名稱通常就是賽季名，所以另印 id；「甲→乙」＝season 欄位填甲、依同日多數改算乙）：")
     for t in sorted(tournaments, key=lambda t: (t.get("date") or "9999", t.get("play_server") or "", str(t.get("id")))):
-        print(f"  {t.get('date') or '（無日期）'}  {t.get('season') or '':<9} {t.get('play_server') or '':<6} 回合 {tour_rounds.get(t['id'], 0):>4}  id {t.get('id')}  {t.get('name') or ''}{'' if t.get('has_match_data', True) else '（尚無對局）'}")
-    for t in sorted(all_tours.values(), key=lambda t: (t.get("date") or "9999", str(t.get("id")))):  # 賽季名與開打日矛盾的賽事：新規則判定靠日期，標錯會把對局算到另一邊
-        season, date = str(t.get("season") or ""), t.get("date")
-        desc = f"賽事 id {t.get('id')}「{t.get('name')}」（{season}，{t.get('play_server')}，{date or '無日期'}，納入 {tour_rounds.get(t['id'], 0)} 回合）"
+        label = f"{season_fixed[t['id']]}→{tour_season[t['id']]}" if t["id"] in season_fixed else (tour_season.get(t["id"]) or "")
+        print(f"  {t.get('date') or '（無日期）'}  {label:<13} {t.get('play_server') or '':<6} 回合 {tour_rounds.get(t['id'], 0):>4}  id {t.get('id')}  {t.get('name') or ''}{'' if t.get('has_match_data', True) else '（尚無對局）'}")
+    for i, t in sorted(all_tours.items(), key=lambda kv: (kv[1].get("date") or "9999", str(kv[0]))):  # 賽季名與開打日矛盾的賽事：新規則判定靠日期，標錯會把對局算到另一邊
+        season, date = str(tour_season[i] or ""), t.get("date")
+        desc = f"賽事 id {i}「{t.get('name')}」（{season}，{t.get('play_server')}，{date or '無日期'}，納入 {tour_rounds.get(i, 0)} 回合）"
+        if i in season_fixed:
+            others = [j for j, u in all_tours.items() if u.get("date") == date and j != i]
+            warn(desc + f"season 欄位填 {season_fixed[i]}，同日另 {len(others)} 場有 {sum(1 for j in others if tour_season[j] == season)} 場是 {season}，已改依 {season} 計")
         if not date:
             warn(desc + "沒有開打日期，依賽季名判斷新舊規則")
         elif season.startswith("β") and date >= NEW_RULE_FROM:

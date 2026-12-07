@@ -1,7 +1,7 @@
 name: 每週更新實戰資料與角色庫
 
 # 每週自動跑一次「更新角色庫（上游 arena-planner 模板、nikke-deck 的新角色與充能、nikke.top 逐幀參數、新角色頭像）→ 抓 nikkeari → 挖體系模板 → 社群模板 → 克制稽核 → 重建 HTML」，
-# 有新回合或角色資料變了才提交並推到 main，GitHub Pages 隨之更新。正規賽季兩週一季、週四結束，nikkeari 多在隔天發布資料，所以排在週六早上（台灣 10:00）。
+# 有新回合、實戰統計內容或角色資料變了才提交並推到 main，GitHub Pages 隨之更新。正規賽季兩週一季、週四結束，nikkeari 多在隔天發布資料，所以排在週六早上（台灣 10:00）。
 # 手動觸發：Actions 分頁 → 這個 workflow → Run workflow。本機對應的是 更新資料.bat（角色庫）與 更新實戰資料.bat（實戰資料）。
 # nikke-synergy 擋程式抓取，出場日期與繁中譯名仍要用瀏覽器匯出 synergy-raw.json 放進倉庫（見 README「新角色出來怎麼辦」），放進去之後這裡會自動合併並補頭像。
 on:
@@ -74,23 +74,27 @@ jobs:
           python -X utf8 build/audit_counters.py
           python -X utf8 build/build.py
 
-      - name: 有新回合或角色資料變了才提交
+      - name: 有新回合、實戰統計內容或角色資料變了才提交
         env:
           BEFORE: ${{ steps.before.outputs.rounds }}
           CHANGED: ${{ steps.chars.outputs.changed }}
         run: |
           after=$(python -c "import json;print(json.load(open('build/data/arena-stats.json',encoding='utf-8'))['rounds'])")
-          echo "回合數 $BEFORE → $after；角色資料變動：$CHANGED"
-          if [ "$after" -le "$BEFORE" ] && [ "$CHANGED" != "1" ]; then
-            echo "沒有新回合、角色資料也沒變，不提交。"
+          # 內容沒變時腳本會保留原抓取日期，所以 arena-stats.json 有 diff 就是統計內容真的變了（賽季校正、統計方式改版、角色對應變動）
+          stats_changed=0; git diff --quiet -- build/data/arena-stats.json || stats_changed=1
+          echo "回合數 $BEFORE → $after；角色資料變動：$CHANGED；arena-stats.json 有變：$stats_changed"
+          if [ "$after" -le "$BEFORE" ] && [ "$CHANGED" != "1" ] && [ "$stats_changed" != "1" ]; then
+            echo "沒有新回合、實戰統計與角色資料也沒變，不提交。"
             exit 0
           fi
+          # seasons 只列這次真的有回合納入的賽季、依開打日排序，所以最後一個就是「最新且有對局」的賽季；
+          # 賽季欄位填錯的賽事已依同日多數校正、尚無對局的賽事不會跑進來（兩者都會在上一步的日誌印成 warning）。
+          latest=$(python -c "import json;d=json.load(open('build/data/arena-stats.json',encoding='utf-8'));print(d['seasons'][-1]);print(d['newRule']['rounds'])" | paste -sd' ')
           parts=""
           if [ "$after" -gt "$BEFORE" ]; then
-            # seasons 只列這次真的有回合納入的賽季、依開打日排序，所以最後一個就是「最新且有對局」的賽季；
-            # nikkeari 清單裡尚無對局或賽季填錯的賽事不會跑進來（它們會在上一步的日誌印成 warning）。
-            latest=$(python -c "import json;d=json.load(open('build/data/arena-stats.json',encoding='utf-8'));print(d['seasons'][-1]);print(d['newRule']['rounds'])" | paste -sd' ')
             parts="實戰資料 $BEFORE → $after 回合（最新賽季與新規則回合數：$latest）"
+          elif [ "$stats_changed" = "1" ]; then
+            parts="實戰資料重算（回合數不變 $after；最新賽季與新規則回合數：$latest）"
           fi
           if [ "$CHANGED" = "1" ]; then
             summary=$(python -X utf8 - <<'EOF'
