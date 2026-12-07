@@ -1,5 +1,5 @@
 {
- "exported": "2026-11-24",
+ "exported": "2026-12-07",
  "owned": [
   "blanc",
   "moran-treasure",
@@ -130,6 +130,75 @@
   }
  ],
  "records": [
+  {
+   "sid": "mxcwtl6yj5fs",
+   "g": 2,
+   "date": "2026-12-07",
+   "mode": "sp",
+   "name": "好像是暈到白雪會卡她續速所以也會贏",
+   "enemy": [
+    "moran-treasure",
+    "noah",
+    "neon-vision-eye",
+    "trina",
+    "anis-star"
+   ],
+   "mine": [
+    "anis-star",
+    "scarlet-goddeath",
+    "blanc",
+    "biscuit",
+    "liberalio"
+   ],
+   "result": "win",
+   "note": "特殊競技場第 3 場"
+  },
+  {
+   "sid": "mxcwtl6yj5fs",
+   "g": 1,
+   "date": "2026-12-07",
+   "mode": "sp",
+   "name": "好像是暈到白雪會卡她續速所以也會贏",
+   "enemy": [
+    "nayuta",
+    "centi-treasure",
+    "helm-treasure",
+    "red-hood",
+    "laplace-treasure"
+   ],
+   "mine": [
+    "nayuta",
+    "helm-treasure",
+    "red-hood",
+    "snow-white-heavy-arms",
+    "centi-treasure"
+   ],
+   "result": "win",
+   "note": "特殊競技場第 2 場"
+  },
+  {
+   "sid": "mxcwtl6yj5fs",
+   "g": 0,
+   "date": "2026-12-07",
+   "mode": "sp",
+   "name": "好像是暈到白雪會卡她續速所以也會贏",
+   "enemy": [
+    "jackal",
+    "snow-white-heavy-arms",
+    "blanc",
+    "biscuit",
+    "cinderella"
+   ],
+   "mine": [
+    "laplace-ultimate-hero",
+    "maiden-ice-rose",
+    "soda",
+    "trina",
+    "jackal"
+   ],
+   "result": "win",
+   "note": "特殊競技場第 1 場"
+  },
   {
    "sid": "mwshnvpfyhdc",
    "g": 2,
@@ -2222,6 +2291,62 @@
   }
  ],
  "spRecords": [
+  {
+   "sid": "mxcwtl6yj5fs",
+   "date": "2026-12-07",
+   "name": "好像是暈到白雪會卡她續速所以也會贏",
+   "enemy": [
+    [
+     "jackal",
+     "snow-white-heavy-arms",
+     "blanc",
+     "biscuit",
+     "cinderella"
+    ],
+    [
+     "nayuta",
+     "centi-treasure",
+     "helm-treasure",
+     "red-hood",
+     "laplace-treasure"
+    ],
+    [
+     "moran-treasure",
+     "noah",
+     "neon-vision-eye",
+     "trina",
+     "anis-star"
+    ]
+   ],
+   "mine": [
+    [
+     "laplace-ultimate-hero",
+     "maiden-ice-rose",
+     "soda",
+     "trina",
+     "jackal"
+    ],
+    [
+     "nayuta",
+     "helm-treasure",
+     "red-hood",
+     "snow-white-heavy-arms",
+     "centi-treasure"
+    ],
+    [
+     "anis-star",
+     "scarlet-goddeath",
+     "blanc",
+     "biscuit",
+     "liberalio"
+    ]
+   ],
+   "results": [
+    "win",
+    "win",
+    "win"
+   ]
+  },
   {
    "sid": "mwshnvpfyhdc",
    "date": "2026-11-22",
