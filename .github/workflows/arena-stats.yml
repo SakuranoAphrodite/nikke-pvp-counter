@@ -87,6 +87,8 @@ jobs:
           fi
           parts=""
           if [ "$after" -gt "$BEFORE" ]; then
+            # seasons 只列這次真的有回合納入的賽季、依開打日排序，所以最後一個就是「最新且有對局」的賽季；
+            # nikkeari 清單裡尚無對局或賽季填錯的賽事不會跑進來（它們會在上一步的日誌印成 warning）。
             latest=$(python -c "import json;d=json.load(open('build/data/arena-stats.json',encoding='utf-8'));print(d['seasons'][-1]);print(d['newRule']['rounds'])" | paste -sd' ')
             parts="實戰資料 $BEFORE → $after 回合（最新賽季與新規則回合數：$latest）"
           fi
