@@ -12,7 +12,7 @@
 "arch": "moran-system",
 "kind": "counteredBy",
 "vs": "tactical-trio",
-"games": 500,
+"games": 502,
 "win": 54
 },
 {
@@ -36,7 +36,7 @@
 "arch": "moran-system",
 "kind": "counters",
 "vs": "mermaid-disrupt",
-"games": 314,
+"games": 312,
 "win": 85
 },
 {
@@ -52,7 +52,7 @@
 "arch": "moran-system",
 "kind": "counteredBy",
 "vs": "tactical-trio",
-"games": 500,
+"games": 502,
 "win": 54
 },
 {
@@ -164,8 +164,8 @@
 "arch": "blanc-indom",
 "kind": "counteredBy",
 "vs": "rosanna-counter",
-"games": 577,
-"win": 62
+"games": 579,
+"win": 61
 },
 {
 "tpl": "blanc-scarlet-nuke",
@@ -204,7 +204,7 @@
 "arch": "mermaid-disrupt",
 "kind": "counteredBy",
 "vs": "moran-system",
-"games": 314,
+"games": 312,
 "win": 15
 },
 {
@@ -212,8 +212,8 @@
 "arch": "mermaid-disrupt",
 "kind": "counteredBy",
 "vs": "noah-stall",
-"games": 24,
-"win": 12
+"games": 23,
+"win": 13
 },
 {
 "tpl": "little-mermaid-disrupt",
@@ -244,8 +244,8 @@
 "arch": "rosanna-counter",
 "kind": "counters",
 "vs": "blanc-indom",
-"games": 577,
-"win": 38
+"games": 579,
+"win": 39
 },
 {
 "tpl": "rosanna-counter",
@@ -308,7 +308,7 @@
 "arch": "tactical-trio",
 "kind": "counters",
 "vs": "moran-system",
-"games": 500,
+"games": 502,
 "win": 46
 },
 {
@@ -348,8 +348,8 @@
 "arch": "sg-burst",
 "kind": "counters",
 "vs": "cat-team",
-"games": 27,
-"win": 26
+"games": 26,
+"win": 27
 },
 {
 "tpl": "sg-burst",
@@ -364,8 +364,8 @@
 "arch": "sg-burst",
 "kind": "counteredBy",
 "vs": "blanc-indom",
-"games": 577,
-"win": 38
+"games": 579,
+"win": 39
 },
 {
 "tpl": "anis-star-neon",
@@ -476,15 +476,15 @@
 "arch": "soda-laplace",
 "kind": "counters",
 "vs": "sg-burst",
-"games": 347,
-"win": 73
+"games": 348,
+"win": 74
 },
 {
 "tpl": "soda-laplace-stun",
 "arch": "soda-laplace",
 "kind": "counteredBy",
 "vs": "tactical-trio",
-"games": 186,
+"games": 187,
 "win": 52
 },
 {
@@ -508,7 +508,7 @@
 "arch": "anis-star-system",
 "kind": "counters",
 "vs": "tactical-trio",
-"games": 375,
+"games": 377,
 "win": 91
 },
 {
@@ -532,7 +532,7 @@
 "arch": "blanc-indom",
 "kind": "counteredBy",
 "vs": "tactical-trio",
-"games": 235,
+"games": 236,
 "win": 22
 },
 {
@@ -540,8 +540,8 @@
 "arch": "blanc-indom",
 "kind": "counteredBy",
 "vs": "rosanna-counter",
-"games": 577,
-"win": 62
+"games": 579,
+"win": 61
 },
 {
 "tpl": "noah-launcher",
@@ -564,8 +564,8 @@
 "arch": "noah-launcher",
 "kind": "counteredBy",
 "vs": "blanc-indom",
-"games": 676,
-"win": 38
+"games": 678,
+"win": 37
 },
 {
 "tpl": "noah-launcher",
@@ -612,7 +612,7 @@
 "arch": "anis-star-system",
 "kind": "counteredBy",
 "vs": "rosanna-counter",
-"games": 1212,
+"games": 1215,
 "win": 97
 },
 {
@@ -620,7 +620,7 @@
 "arch": "anis-star-system",
 "kind": "counteredBy",
 "vs": "tactical-trio",
-"games": 375,
+"games": 377,
 "win": 91
 },
 {
@@ -628,7 +628,7 @@
 "arch": "anis-star-system",
 "kind": "counteredBy",
 "vs": "sg-burst",
-"games": 1212,
+"games": 1215,
 "win": 97
 },
 {
@@ -644,8 +644,8 @@
 "arch": "nayuta-rush",
 "kind": "counters",
 "vs": "moran-system",
-"games": 1184,
-"win": 52
+"games": 1186,
+"win": 51
 },
 {
 "tpl": "nayuta-rush",
@@ -660,7 +660,7 @@
 "arch": "nayuta-rush",
 "kind": "counteredBy",
 "vs": "anis-star-system",
-"games": 912,
+"games": 914,
 "win": 23
 },
 {
@@ -708,8 +708,8 @@
 "arch": "blanc-indom",
 "kind": "counteredBy",
 "vs": "rosanna-counter",
-"games": 577,
-"win": 62
+"games": 579,
+"win": 61
 },
 {
 "tpl": "jackal-vesti-blanc",
@@ -1100,7 +1100,7 @@
 "arch": "mined-1",
 "kind": "counters",
 "vs": "rosanna-counter",
-"games": 366,
+"games": 368,
 "win": 70
 },
 {
@@ -1108,7 +1108,7 @@
 "arch": "mined-1",
 "kind": "counters",
 "vs": "sg-burst",
-"games": 366,
+"games": 368,
 "win": 70
 },
 {
@@ -1332,8 +1332,8 @@
 "arch": "mined-2",
 "kind": "counters",
 "vs": "mermaid-disrupt",
-"games": 32,
-"win": 88
+"games": 31,
+"win": 87
 },
 {
 "tpl": "mined-2",
@@ -1524,8 +1524,8 @@
 "arch": "mined-3",
 "kind": "counteredBy",
 "vs": "mined-7",
-"games": 42,
-"win": 36
+"games": 43,
+"win": 35
 },
 {
 "tpl": "mined-3",
@@ -1548,7 +1548,7 @@
 "arch": "mined-3",
 "kind": "counteredBy",
 "vs": "mined-15",
-"games": 24,
+"games": 25,
 "win": 8
 },
 {
@@ -1588,7 +1588,7 @@
 "arch": "mined-3",
 "kind": "counteredBy",
 "vs": "anis-star-system",
-"games": 295,
+"games": 297,
 "win": 35
 },
 {
@@ -1708,7 +1708,7 @@
 "arch": "mined-4",
 "kind": "counters",
 "vs": "rosanna-counter",
-"games": 254,
+"games": 255,
 "win": 80
 },
 {
@@ -1716,7 +1716,7 @@
 "arch": "mined-4",
 "kind": "counters",
 "vs": "sg-burst",
-"games": 254,
+"games": 255,
 "win": 80
 },
 {
@@ -1780,8 +1780,8 @@
 "arch": "mined-5",
 "kind": "counters",
 "vs": "mined-21",
-"games": 21,
-"win": 81
+"games": 23,
+"win": 83
 },
 {
 "tpl": "mined-5",
@@ -1812,7 +1812,7 @@
 "arch": "mined-5",
 "kind": "counters",
 "vs": "helm-carry",
-"games": 172,
+"games": 173,
 "win": 72
 },
 {
@@ -1844,16 +1844,16 @@
 "arch": "mined-5",
 "kind": "counters",
 "vs": "rosanna-counter",
-"games": 197,
-"win": 76
+"games": 199,
+"win": 75
 },
 {
 "tpl": "mined-5",
 "arch": "mined-5",
 "kind": "counters",
 "vs": "sg-burst",
-"games": 197,
-"win": 76
+"games": 199,
+"win": 75
 },
 {
 "tpl": "mined-5",
@@ -2132,8 +2132,8 @@
 "arch": "mined-7",
 "kind": "counters",
 "vs": "mined-3",
-"games": 42,
-"win": 64
+"games": 43,
+"win": 65
 },
 {
 "tpl": "mined-7",
@@ -2156,15 +2156,15 @@
 "arch": "mined-7",
 "kind": "counters",
 "vs": "nayuta-carry",
-"games": 138,
-"win": 62
+"games": 139,
+"win": 63
 },
 {
 "tpl": "mined-7",
 "arch": "mined-7",
 "kind": "counters",
 "vs": "helm-carry",
-"games": 136,
+"games": 137,
 "win": 62
 },
 {
@@ -2172,7 +2172,7 @@
 "arch": "mined-7",
 "kind": "counters",
 "vs": "nayuta-rush",
-"games": 105,
+"games": 106,
 "win": 62
 },
 {
@@ -2180,7 +2180,7 @@
 "arch": "mined-7",
 "kind": "counters",
 "vs": "rosanna-counter",
-"games": 124,
+"games": 125,
 "win": 90
 },
 {
@@ -2188,7 +2188,7 @@
 "arch": "mined-7",
 "kind": "counters",
 "vs": "sg-burst",
-"games": 124,
+"games": 125,
 "win": 90
 },
 {
@@ -2196,7 +2196,7 @@
 "arch": "mined-7",
 "kind": "counters",
 "vs": "tactical-trio",
-"games": 48,
+"games": 49,
 "win": 92
 },
 {
@@ -3012,7 +3012,7 @@
 "arch": "mined-15",
 "kind": "counters",
 "vs": "mined-3",
-"games": 24,
+"games": 25,
 "win": 92
 },
 {
@@ -3036,7 +3036,7 @@
 "arch": "mined-15",
 "kind": "counters",
 "vs": "tactical-trio",
-"games": 35,
+"games": 36,
 "win": 100
 },
 {
@@ -3044,7 +3044,7 @@
 "arch": "mined-15",
 "kind": "counters",
 "vs": "helm-carry",
-"games": 49,
+"games": 50,
 "win": 92
 },
 {
@@ -3052,7 +3052,7 @@
 "arch": "mined-15",
 "kind": "counters",
 "vs": "nayuta-carry",
-"games": 48,
+"games": 49,
 "win": 90
 },
 {
@@ -3060,8 +3060,8 @@
 "arch": "mined-15",
 "kind": "counters",
 "vs": "nayuta-rush",
-"games": 38,
-"win": 89
+"games": 39,
+"win": 90
 },
 {
 "tpl": "mined-15",
@@ -3564,8 +3564,8 @@
 "arch": "mined-21",
 "kind": "counteredBy",
 "vs": "mined-5",
-"games": 21,
-"win": 19
+"games": 23,
+"win": 17
 },
 {
 "tpl": "mined-21",
