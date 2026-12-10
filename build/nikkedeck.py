@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 RAW = DATA / "raw"
-URL = "https://nikke-deck.com/en/assets/data.json"
+URL = "https://nikke-deck.com/assets/data.json"  # 2026-12-08 該站改版前是 /en/assets/data.json；路徑不存在時該站回首頁 HTML（HTTP 200），症狀是 JSON 解析失敗
 UA = {"User-Agent": "Mozilla/5.0 (nikke-pvp-counter fetch script)"}
 
 WEAPON = {1: "SG", 2: "RL", 3: "SR", 4: "AR", 5: "SMG", 6: "MG"}
