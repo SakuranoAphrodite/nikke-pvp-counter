@@ -11593,6 +11593,105 @@
     "synergyName": "神紅蓮"
   },
   {
+    "id": "sky",
+    "name": {
+      "en": "Sky",
+      "zh-TW": "思凱",
+      "zh-CN": "思凯",
+      "ja": "スカイ"
+    },
+    "burst": "I",
+    "role": "supporter",
+    "element": "iron",
+    "manufacturer": "elysion",
+    "weapon": "SR",
+    "weaponDmg": 70.08,
+    "ammo": 6,
+    "reloadTime": 2.17,
+    "chargeTime": 1,
+    "maxCharge": 250,
+    "chargeCoefficient": 0.028,
+    "hitMultiplier": 0,
+    "burstGen": {
+      "attack": {
+        "1RL": 0.0285,
+        "2RL": 0.057,
+        "3SG": 0.0285,
+        "5SG": 0.057,
+        "3RL": 0.0855,
+        "7SG": 0.0855,
+        "4RL": 0.114,
+        "5RL": 0.1425
+      },
+      "defense": {
+        "1RL": 0.0285,
+        "2RL": 0.057,
+        "3SG": 0.0285,
+        "5SG": 0.057,
+        "3RL": 0.0855,
+        "7SG": 0.0855,
+        "4RL": 0.114,
+        "5RL": 0.1425
+      }
+    },
+    "suitability": {
+      "attack": 1,
+      "defense": -1
+    },
+    "releaseOrder": 1783,
+    "avatarImg": "sky",
+    "squad": "Over the Horizon",
+    "deckId": "c530",
+    "releaseDate": "2026-11-19",
+    "synergyName": "スカイ"
+  },
+  {
+    "id": "bready-santa-stollen",
+    "name": {
+      "en": "Bready: Santa Stollen",
+      "zh-TW": "Bready: Santa Stollen",
+      "zh-CN": "Bready: Santa Stollen",
+      "ja": "ブレッディ：サンタシュトーレン",
+      "ko": "브래디 : 산타 슈톨렌"
+    },
+    "burst": "II",
+    "role": "attacker",
+    "element": "wind",
+    "manufacturer": "tetra",
+    "weapon": "SR",
+    "burstGen": {
+      "attack": {
+        "1RL": 0.028,
+        "2RL": 0.056,
+        "3SG": 0.028,
+        "5SG": 0.056,
+        "3RL": 0.084,
+        "7SG": 0.084,
+        "4RL": 0.112,
+        "5RL": 0.126
+      },
+      "defense": {
+        "1RL": 0.028,
+        "2RL": 0.056,
+        "3SG": 0.028,
+        "5SG": 0.056,
+        "3RL": 0.084,
+        "7SG": 0.084,
+        "4RL": 0.112,
+        "5RL": 0.126
+      }
+    },
+    "burstGenSource": "nikke-deck 的 2RL～4RL；1RL、1.5RL、5RL 為推算",
+    "suitability": {
+      "attack": 0,
+      "defense": 0
+    },
+    "releaseOrder": 1785,
+    "avatarImg": "bready-santa-stollen",
+    "deckId": "c522",
+    "source": "nikke-deck"
+  },
+  {
     "id": "chime",
     "name": {
       "en": "Chime",
@@ -11635,7 +11734,7 @@
       "attack": 0,
       "defense": 0
     },
-    "releaseOrder": 1770,
+    "releaseOrder": 1784,
     "avatarImg": "chime",
     "deckId": "c331",
     "source": "nikke-deck＋nikke-synergy",
@@ -11643,5 +11742,51 @@
     "avatarUrl": "https://images.nikke-synergy.com/character-images/images/0186.png",
     "avatarFile": "chime.png",
     "synergyName": "チャイム"
+  },
+  {
+    "id": "quiry-blind-rudolph",
+    "name": {
+      "en": "Quiry: Blind Rudolph",
+      "zh-TW": "Quiry: Blind Rudolph",
+      "zh-CN": "Quiry: Blind Rudolph",
+      "ja": "キリ：ブラインドルドルフ",
+      "ko": "키리 : 블라인드 루돌프"
+    },
+    "burst": "III",
+    "role": "attacker",
+    "element": "wind",
+    "manufacturer": "elysion",
+    "weapon": "SMG",
+    "burstGen": {
+      "attack": {
+        "1RL": 0.0085,
+        "2RL": 0.017,
+        "3SG": 0.0128,
+        "5SG": 0.0215,
+        "3RL": 0.036,
+        "7SG": 0.042,
+        "4RL": 0.057,
+        "5RL": 0.0675
+      },
+      "defense": {
+        "1RL": 0.0085,
+        "2RL": 0.017,
+        "3SG": 0.0128,
+        "5SG": 0.0215,
+        "3RL": 0.036,
+        "7SG": 0.042,
+        "4RL": 0.057,
+        "5RL": 0.0675
+      }
+    },
+    "burstGenSource": "nikke-deck 的 2RL～4RL；1RL、1.5RL、5RL 為推算",
+    "suitability": {
+      "attack": 0,
+      "defense": 0
+    },
+    "releaseOrder": 1786,
+    "avatarImg": "quiry-blind-rudolph",
+    "deckId": "c034",
+    "source": "nikke-deck"
   }
 ]
