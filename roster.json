@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-07",
+ "exported": "2026-12-14",
  "owned": [
   "blanc",
   "moran-treasure",
@@ -35,7 +35,8 @@
   "anis",
   "soda",
   "jackal",
-  "cinderella"
+  "cinderella",
+  "laplace-treasure"
  ],
  "history": [
   {
@@ -79,7 +80,7 @@
    ]
   },
   {
-   "name": "",
+   "name": "蔚藍樓",
    "team": [
     "noah",
     "anis-star",
@@ -127,177 +128,9 @@
     "rapi-red-hood",
     "biscuit"
    ]
-  },
-  {
-   "name": "AKAHA 第 3 隊",
-   "team": [
-    "vesti-tactical-upgrade",
-    "little-mermaid",
-    "liberalio",
-    "nayuta",
-    "neon-vision-eye"
-   ]
-  },
-  {
-   "name": "AKAHA 第 2 隊",
-   "team": [
-    "anis-star",
-    "blanc",
-    "scarlet-goddeath",
-    "centi-treasure",
-    "jackal"
-   ]
-  },
-  {
-   "name": "AKAHA 第 1 隊",
-   "team": [
-    "noah",
-    "helm-treasure",
-    "moran-treasure",
-    "biscuit",
-    "snow-white-heavy-arms"
-   ]
   }
  ],
  "records": [
-  {
-   "sid": "mxcwtl6yj5fs",
-   "g": 2,
-   "date": "2026-12-07",
-   "mode": "sp",
-   "name": "好像是暈到白雪會卡她續速所以也會贏",
-   "enemy": [
-    "moran-treasure",
-    "noah",
-    "neon-vision-eye",
-    "trina",
-    "anis-star"
-   ],
-   "mine": [
-    "anis-star",
-    "scarlet-goddeath",
-    "blanc",
-    "biscuit",
-    "liberalio"
-   ],
-   "result": "win",
-   "note": "特殊競技場第 3 場"
-  },
-  {
-   "sid": "mxcwtl6yj5fs",
-   "g": 1,
-   "date": "2026-12-07",
-   "mode": "sp",
-   "name": "好像是暈到白雪會卡她續速所以也會贏",
-   "enemy": [
-    "nayuta",
-    "centi-treasure",
-    "helm-treasure",
-    "red-hood",
-    "laplace-treasure"
-   ],
-   "mine": [
-    "nayuta",
-    "helm-treasure",
-    "red-hood",
-    "snow-white-heavy-arms",
-    "centi-treasure"
-   ],
-   "result": "win",
-   "note": "特殊競技場第 2 場"
-  },
-  {
-   "sid": "mxcwtl6yj5fs",
-   "g": 0,
-   "date": "2026-12-07",
-   "mode": "sp",
-   "name": "好像是暈到白雪會卡她續速所以也會贏",
-   "enemy": [
-    "jackal",
-    "snow-white-heavy-arms",
-    "blanc",
-    "biscuit",
-    "cinderella"
-   ],
-   "mine": [
-    "laplace-ultimate-hero",
-    "maiden-ice-rose",
-    "soda",
-    "trina",
-    "jackal"
-   ],
-   "result": "win",
-   "note": "特殊競技場第 1 場"
-  },
-  {
-   "sid": "mx7p99602k6f",
-   "g": 2,
-   "date": "2026-12-03",
-   "mode": "sp",
-   "name": "險勝AKAHA",
-   "enemy": [
-    "vesti-tactical-upgrade",
-    "little-mermaid",
-    "liberalio",
-    "nayuta",
-    "neon-vision-eye"
-   ],
-   "mine": [
-    "helm-treasure",
-    "nayuta",
-    "red-hood",
-    "snow-white-heavy-arms",
-    "centi-treasure"
-   ],
-   "result": "win",
-   "note": "特殊競技場第 3 場"
-  },
-  {
-   "sid": "mx7p99602k6f",
-   "g": 1,
-   "date": "2026-12-03",
-   "mode": "sp",
-   "name": "險勝AKAHA",
-   "enemy": [
-    "anis-star",
-    "blanc",
-    "scarlet-goddeath",
-    "centi-treasure",
-    "jackal"
-   ],
-   "mine": [
-    "anis-star",
-    "blanc",
-    "biscuit",
-    "scarlet-goddeath",
-    "neon-vision-eye"
-   ],
-   "result": "win",
-   "note": "特殊競技場第 2 場"
-  },
-  {
-   "sid": "mx7p99602k6f",
-   "g": 0,
-   "date": "2026-12-03",
-   "mode": "sp",
-   "name": "險勝AKAHA",
-   "enemy": [
-    "noah",
-    "helm-treasure",
-    "moran-treasure",
-    "biscuit",
-    "snow-white-heavy-arms"
-   ],
-   "mine": [
-    "jackal",
-    "laplace-ultimate-hero",
-    "trina",
-    "anis",
-    "soda"
-   ],
-   "result": "loss",
-   "note": "特殊競技場第 1 場"
-  },
   {
    "sid": "mwshnvpfyhdc",
    "g": 2,
@@ -662,7 +495,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o1e6lv",
+   "sid": "mwd9dk23xmnm",
    "g": 2
   },
   {
@@ -684,7 +517,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o1e6lv",
+   "sid": "mwd9dk23xmnm",
    "g": 1
   },
   {
@@ -706,7 +539,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o1e6lv",
+   "sid": "mwd9dk23xmnm",
    "g": 0
   },
   {
@@ -728,7 +561,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o1yl2h",
+   "sid": "mwd9dk23et9o",
    "g": 2
   },
   {
@@ -750,7 +583,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o1yl2h",
+   "sid": "mwd9dk23et9o",
    "g": 1
   },
   {
@@ -772,7 +605,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o1yl2h",
+   "sid": "mwd9dk23et9o",
    "g": 0
   },
   {
@@ -794,7 +627,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o110v1",
+   "sid": "mwd9dk230wcs",
    "g": 2
   },
   {
@@ -816,7 +649,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o110v1",
+   "sid": "mwd9dk230wcs",
    "g": 1
   },
   {
@@ -838,7 +671,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o110v1",
+   "sid": "mwd9dk230wcs",
    "g": 0
   },
   {
@@ -860,7 +693,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o1jq5c",
+   "sid": "mwd9dk23daia",
    "g": 2
   },
   {
@@ -882,7 +715,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o1jq5c",
+   "sid": "mwd9dk23daia",
    "g": 1
   },
   {
@@ -904,7 +737,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o1jq5c",
+   "sid": "mwd9dk23daia",
    "g": 0
   },
   {
@@ -986,7 +819,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o183fr",
+   "sid": "mwd9dk2352x1",
    "g": 2
   },
   {
@@ -1028,7 +861,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o183fr",
+   "sid": "mwd9dk2352x1",
    "g": 0
   },
   {
@@ -1070,7 +903,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o183fr",
+   "sid": "mwd9dk2352x1",
    "g": 1
   },
   {
@@ -1112,7 +945,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o1z28h",
+   "sid": "mwd9dk23st2m",
    "g": 2
   },
   {
@@ -1134,7 +967,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o1z28h",
+   "sid": "mwd9dk23st2m",
    "g": 1
   },
   {
@@ -1156,7 +989,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o1z28h",
+   "sid": "mwd9dk23st2m",
    "g": 0
   },
   {
@@ -1178,7 +1011,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o166ss",
+   "sid": "mwd9dk237pbj",
    "g": 2
   },
   {
@@ -1200,7 +1033,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o166ss",
+   "sid": "mwd9dk237pbj",
    "g": 1
   },
   {
@@ -1222,7 +1055,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o166ss",
+   "sid": "mwd9dk237pbj",
    "g": 0
   },
   {
@@ -1284,7 +1117,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o16wqc",
+   "sid": "mwd9dk23my9v",
    "g": 2
   },
   {
@@ -1306,7 +1139,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o16wqc",
+   "sid": "mwd9dk23my9v",
    "g": 1
   },
   {
@@ -1328,7 +1161,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o16wqc",
+   "sid": "mwd9dk23my9v",
    "g": 0
   },
   {
@@ -1350,7 +1183,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o1pfui",
+   "sid": "mwd9dk23ua9f",
    "g": 2
   },
   {
@@ -1372,7 +1205,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o1pfui",
+   "sid": "mwd9dk23ua9f",
    "g": 1
   },
   {
@@ -1394,7 +1227,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o1pfui",
+   "sid": "mwd9dk23ua9f",
    "g": 0
   },
   {
@@ -1416,7 +1249,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o1ubwt",
+   "sid": "mwd9dk23t8uv",
    "g": 2
   },
   {
@@ -1438,7 +1271,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o1ubwt",
+   "sid": "mwd9dk23t8uv",
    "g": 1
   },
   {
@@ -1460,7 +1293,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o1ubwt",
+   "sid": "mwd9dk23t8uv",
    "g": 0
   },
   {
@@ -1482,7 +1315,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o1nsvo",
+   "sid": "mwd9dk237z7a",
    "g": 2
   },
   {
@@ -1504,7 +1337,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o1nsvo",
+   "sid": "mwd9dk237z7a",
    "g": 1
   },
   {
@@ -1526,7 +1359,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o1nsvo",
+   "sid": "mwd9dk237z7a",
    "g": 0
   },
   {
@@ -1548,7 +1381,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o1d6np",
+   "sid": "mwd9dk2331x7",
    "g": 2
   },
   {
@@ -1570,7 +1403,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o1d6np",
+   "sid": "mwd9dk2331x7",
    "g": 1
   },
   {
@@ -1592,7 +1425,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o1d6np",
+   "sid": "mwd9dk2331x7",
    "g": 0
   },
   {
@@ -1614,7 +1447,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o408xb",
+   "sid": "mwd9dk23888t",
    "g": 2
   },
   {
@@ -1636,7 +1469,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o408xb",
+   "sid": "mwd9dk23888t",
    "g": 1
   },
   {
@@ -1658,7 +1491,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o408xb",
+   "sid": "mwd9dk23888t",
    "g": 0
   },
   {
@@ -1820,7 +1653,7 @@
    ],
    "result": "win",
    "note": "特殊競技場第 3 場",
-   "sid": "mwe7y3o4yxeu",
+   "sid": "mwd9dk2341eh",
    "g": 2
   },
   {
@@ -1842,7 +1675,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 2 場",
-   "sid": "mwe7y3o4yxeu",
+   "sid": "mwd9dk2341eh",
    "g": 1
   },
   {
@@ -1864,7 +1697,7 @@
    ],
    "result": "loss",
    "note": "特殊競技場第 1 場",
-   "sid": "mwe7y3o4yxeu",
+   "sid": "mwd9dk2341eh",
    "g": 0
   },
   {
@@ -2084,33 +1917,6 @@
  ],
  "spHistory": [
   {
-   "name": "AKAHA",
-   "date": "2026-12-03",
-   "enemy": [
-    [
-     "noah",
-     "helm-treasure",
-     "moran-treasure",
-     "biscuit",
-     "snow-white-heavy-arms"
-    ],
-    [
-     "anis-star",
-     "blanc",
-     "scarlet-goddeath",
-     "centi-treasure",
-     "jackal"
-    ],
-    [
-     "vesti-tactical-upgrade",
-     "little-mermaid",
-     "liberalio",
-     "nayuta",
-     "neon-vision-eye"
-    ]
-   ]
-  },
-  {
    "name": "想和你看五月晚霞",
    "date": "2026-11-22",
    "enemy": [
@@ -2162,6 +1968,33 @@
      "biscuit"
     ]
    ]
+  },
+  {
+   "date": "2026-10-22",
+   "enemy": [
+    [
+     "nayuta",
+     "centi-treasure",
+     "helm-treasure",
+     "red-hood",
+     "laplace-treasure"
+    ],
+    [
+     "moran-treasure",
+     "noah",
+     "neon-vision-eye",
+     "trina",
+     "anis-star"
+    ],
+    [
+     "jackal",
+     "snow-white-heavy-arms",
+     "blanc",
+     "biscuit",
+     "cinderella"
+    ]
+   ],
+   "name": "第二名"
   }
  ],
  "spSaved": [
@@ -2418,118 +2251,6 @@
  ],
  "spRecords": [
   {
-   "sid": "mxcwtl6yj5fs",
-   "date": "2026-12-07",
-   "name": "好像是暈到白雪會卡她續速所以也會贏",
-   "enemy": [
-    [
-     "jackal",
-     "snow-white-heavy-arms",
-     "blanc",
-     "biscuit",
-     "cinderella"
-    ],
-    [
-     "nayuta",
-     "centi-treasure",
-     "helm-treasure",
-     "red-hood",
-     "laplace-treasure"
-    ],
-    [
-     "moran-treasure",
-     "noah",
-     "neon-vision-eye",
-     "trina",
-     "anis-star"
-    ]
-   ],
-   "mine": [
-    [
-     "laplace-ultimate-hero",
-     "maiden-ice-rose",
-     "soda",
-     "trina",
-     "jackal"
-    ],
-    [
-     "nayuta",
-     "helm-treasure",
-     "red-hood",
-     "snow-white-heavy-arms",
-     "centi-treasure"
-    ],
-    [
-     "anis-star",
-     "scarlet-goddeath",
-     "blanc",
-     "biscuit",
-     "liberalio"
-    ]
-   ],
-   "results": [
-    "win",
-    "win",
-    "win"
-   ]
-  },
-  {
-   "sid": "mx7p99602k6f",
-   "date": "2026-12-03",
-   "name": "險勝AKAHA",
-   "enemy": [
-    [
-     "noah",
-     "helm-treasure",
-     "moran-treasure",
-     "biscuit",
-     "snow-white-heavy-arms"
-    ],
-    [
-     "anis-star",
-     "blanc",
-     "scarlet-goddeath",
-     "centi-treasure",
-     "jackal"
-    ],
-    [
-     "vesti-tactical-upgrade",
-     "little-mermaid",
-     "liberalio",
-     "nayuta",
-     "neon-vision-eye"
-    ]
-   ],
-   "mine": [
-    [
-     "jackal",
-     "laplace-ultimate-hero",
-     "trina",
-     "anis",
-     "soda"
-    ],
-    [
-     "anis-star",
-     "blanc",
-     "biscuit",
-     "scarlet-goddeath",
-     "neon-vision-eye"
-    ],
-    [
-     "helm-treasure",
-     "nayuta",
-     "red-hood",
-     "snow-white-heavy-arms",
-     "centi-treasure"
-    ]
-   ],
-   "results": [
-    "loss",
-    "win",
-    "win"
-   ]
-  },
-  {
    "sid": "mwshnvpfyhdc",
    "date": "2026-11-22",
    "name": "索達暈到白兔 拉皮放第三個",
@@ -2862,7 +2583,8 @@
     "win",
     "loss"
    ],
-   "sid": "mwe7y3o1e6lv"
+   "name": "打第二名會贏的陣容",
+   "sid": "mwd9dk23xmnm"
   },
   {
    "date": "2026-11-12",
@@ -2917,7 +2639,8 @@
     "win",
     "win"
    ],
-   "sid": "mwe7y3o1yl2h"
+   "name": "打akaha會贏的陣容",
+   "sid": "mwd9dk23et9o"
   },
   {
    "date": "2026-11-12",
@@ -2972,7 +2695,8 @@
     "win",
     "loss"
    ],
-   "sid": "mwe7y3o110v1"
+   "name": "不要直接用打akaha一樣的陣容打第二名",
+   "sid": "mwd9dk230wcs"
   },
   {
    "date": "2026-11-12",
@@ -3027,7 +2751,7 @@
     "win",
     "win"
    ],
-   "sid": "mwe7y3o1jq5c"
+   "sid": "mwd9dk23daia"
   },
   {
    "date": "2026-11-07",
@@ -3082,7 +2806,7 @@
     "loss",
     "win"
    ],
-   "sid": "mwe7y3o183fr"
+   "sid": "mwd9dk2352x1"
   },
   {
    "date": "2026-11-06",
@@ -3137,7 +2861,7 @@
     "loss",
     "loss"
    ],
-   "sid": "mwe7y3o1z28h"
+   "sid": "mwd9dk23st2m"
   },
   {
    "date": "2026-11-06",
@@ -3192,7 +2916,7 @@
     "loss",
     "loss"
    ],
-   "sid": "mwe7y3o166ss"
+   "sid": "mwd9dk237pbj"
   },
   {
    "date": "2026-11-01",
@@ -3247,7 +2971,7 @@
     "win",
     "win"
    ],
-   "sid": "mwe7y3o16wqc"
+   "sid": "mwd9dk23my9v"
   },
   {
    "date": "2026-11-01",
@@ -3302,7 +3026,7 @@
     "loss",
     "loss"
    ],
-   "sid": "mwe7y3o1pfui"
+   "sid": "mwd9dk23ua9f"
   },
   {
    "date": "2026-11-01",
@@ -3357,7 +3081,7 @@
     "loss",
     "win"
    ],
-   "sid": "mwe7y3o1ubwt"
+   "sid": "mwd9dk23t8uv"
   },
   {
    "date": "2026-11-01",
@@ -3412,7 +3136,7 @@
     "loss",
     "win"
    ],
-   "sid": "mwe7y3o1nsvo"
+   "sid": "mwd9dk237z7a"
   },
   {
    "date": "2026-10-29",
@@ -3467,7 +3191,7 @@
     "loss",
     "loss"
    ],
-   "sid": "mwe7y3o1d6np"
+   "sid": "mwd9dk2331x7"
   },
   {
    "date": "2026-10-28",
@@ -3522,7 +3246,7 @@
     "win",
     "loss"
    ],
-   "sid": "mwe7y3o408xb"
+   "sid": "mwd9dk23888t"
   },
   {
    "date": "2026-10-22",
@@ -3577,7 +3301,7 @@
     "loss",
     "win"
    ],
-   "sid": "mwe7y3o4yxeu"
+   "sid": "mwd9dk2341eh"
   }
  ]
 }
