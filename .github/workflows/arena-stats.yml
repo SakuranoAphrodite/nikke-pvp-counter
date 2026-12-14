@@ -66,7 +66,9 @@ jobs:
           fi
 
       # --strict：nikkeari 抓不到就中止，不會產生只剩封存的縮水資料；--no-deck：nikke-deck 已在上一步抓過（deck-speed.json 由 build.py 產生）
+      # fetch_arena_stats.py 會把最新賽季與該賽季的回合數寫到 step output（latest_season、latest_rounds），提交訊息用。
       - name: 抓 nikkeari 並重算
+        id: stats
         run: |
           python -X utf8 build/fetch_arena_stats.py --refresh --strict --no-deck
           python -X utf8 build/mine_templates.py
@@ -78,6 +80,8 @@ jobs:
         env:
           BEFORE: ${{ steps.before.outputs.rounds }}
           CHANGED: ${{ steps.chars.outputs.changed }}
+          LATEST_SEASON: ${{ steps.stats.outputs.latest_season }}
+          LATEST_ROUNDS: ${{ steps.stats.outputs.latest_rounds }}
         run: |
           after=$(python -c "import json;print(json.load(open('build/data/arena-stats.json',encoding='utf-8'))['rounds'])")
           # 內容沒變時腳本會保留原抓取日期，所以 arena-stats.json 有 diff 就是統計內容真的變了（賽季校正、統計方式改版、角色對應變動）
@@ -87,14 +91,17 @@ jobs:
             echo "沒有新回合、實戰統計與角色資料也沒變，不提交。"
             exit 0
           fi
-          # seasons 只列這次真的有回合納入的賽季、依開打日排序，所以最後一個就是「最新且有對局」的賽季；
-          # 賽季欄位填錯的賽事已依同日多數校正、尚無對局的賽事不會跑進來（兩者都會在上一步的日誌印成 warning）。
-          latest=$(python -c "import json;d=json.load(open('build/data/arena-stats.json',encoding='utf-8'));print(d['seasons'][-1]);print(d['newRule']['rounds'])" | paste -sd' ')
+          # 訊息寫「最新賽季」與「該賽季」目前納入的回合數（不是新規則各賽季的合計）。
+          # 最新賽季＝這次真的有回合納入、開打日最晚的賽季；賽季欄位填錯的賽事已依同日多數校正、尚無對局的賽事不會跑進來（兩者都會在上一步的日誌印成 warning）。
+          latest=""
+          if [ -n "$LATEST_SEASON" ]; then
+            latest="最新賽季 $LATEST_SEASON：$LATEST_ROUNDS 回合"
+          fi
           parts=""
           if [ "$after" -gt "$BEFORE" ]; then
-            parts="實戰資料 $BEFORE → $after 回合（最新賽季與新規則回合數：$latest）"
+            parts="實戰資料 $BEFORE → $after 回合${latest:+（$latest）}"
           elif [ "$stats_changed" = "1" ]; then
-            parts="實戰資料重算（回合數不變 $after；最新賽季與新規則回合數：$latest）"
+            parts="實戰資料重算（回合數不變 $after${latest:+；$latest}）"
           fi
           if [ "$CHANGED" = "1" ]; then
             summary=$(python -X utf8 - <<'EOF'

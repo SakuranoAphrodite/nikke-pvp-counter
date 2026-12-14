@@ -326,6 +326,11 @@ def main():
     # nikkeari 清單裡尚無對局的賽事、或賽季填錯的賽事，不讓它們跑進頁面說明與提交訊息的「最新賽季」。
     seasons = sorted(season_rounds, key=lambda s: (season_date.get(s, "9999"), s))
     print("各賽季回合：" + "、".join(f"{s} {season_rounds[s]}" for s in seasons))
+    # 給 workflow 的提交訊息用：最新且有對局的賽季與「該賽季」的回合數（不是新規則各賽季的合計）。
+    # 各賽季回合數沒有寫進 arena-stats.json，所以走 GitHub Actions 的 step output；本機執行沒有這個環境變數，不做事。
+    if os.environ.get("GITHUB_OUTPUT") and seasons:
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"latest_season={seasons[-1]}\nlatest_rounds={season_rounds[seasons[-1]]}\n")
 
     # 日誌：API 現行提供的每場賽事（封存的 β 賽季不列，太多），讓 Actions 紀錄看得出 nikkeari 到底給了哪些賽事、各有幾回合
     warn = (lambda m: print("::warning::" + m)) if os.environ.get("GITHUB_ACTIONS") else (lambda m: print("警告：" + m))
