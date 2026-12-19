@@ -49,8 +49,8 @@
   "counters": [
    "mined-8",
    "mined-6",
-   "mined-2",
    "mined-3",
+   "mined-2",
    "mined-22",
    "mined-17",
    "mined-7",
@@ -91,7 +91,7 @@
    "blanc"
   ],
   "_stats": {
-   "matches": 4913,
+   "matches": 4915,
    "winRate": 71.9,
    "vs": [
     {
@@ -105,12 +105,12 @@
      "win": 65
     },
     {
-     "vs": "mined-2",
-     "games": 285,
+     "vs": "mined-3",
+     "games": 286,
      "win": 70
     },
     {
-     "vs": "mined-3",
+     "vs": "mined-2",
      "games": 237,
      "win": 62
     },
@@ -178,7 +178,7 @@
     },
     {
      "vs": "noah-launcher",
-     "games": 1005,
+     "games": 1006,
      "win": 72
     },
     {
@@ -193,7 +193,7 @@
     },
     {
      "vs": "tactical-trio",
-     "games": 380,
+     "games": 381,
      "win": 89
     },
     {
@@ -203,7 +203,7 @@
     },
     {
      "vs": "moran-system",
-     "games": 837,
+     "games": 838,
      "win": 73
     },
     {
@@ -231,10 +231,10 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 4913 Champion Arena rounds, win rate 72%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 4913 回合統計而來（整體勝率 72%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：阿妮斯:超級巨星 100%、餅乾 0%、布蘭兒 100%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：4913 回合，胜率 72%。",
-   "ja": "データ：4913回合、勝率 72%。"
+   "en": "Data-mined from 4915 Champion Arena rounds, win rate 72%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 4915 回合統計而來（整體勝率 72%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：阿妮斯:超級巨星 100%、餅乾 0%、布蘭兒 100%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：4915 回合，胜率 72%。",
+   "ja": "データ：4915回合、勝率 72%。"
   }
  },
  {
@@ -303,7 +303,7 @@
    "scarlet-nuke"
   ],
   "counteredBy": [
-   "mined-3",
+   "mined-2",
    "mined-10",
    "mined-14",
    "mined-19",
@@ -314,7 +314,7 @@
   ],
   "priority": 2,
   "chainRate": {
-   "centi-treasure": 14,
+   "centi-treasure": 13,
    "laplace-ultimate-hero": 100,
    "trina": 76
   },
@@ -323,7 +323,7 @@
    "trina"
   ],
   "_stats": {
-   "matches": 3505,
+   "matches": 3513,
    "winRate": 61.2,
    "vs": [
     {
@@ -380,12 +380,12 @@
     },
     {
      "vs": "noah-launcher",
-     "games": 683,
+     "games": 685,
      "win": 62
     },
     {
      "vs": "moran-system",
-     "games": 729,
+     "games": 730,
      "win": 65
     },
     {
@@ -395,12 +395,12 @@
     },
     {
      "vs": "anis-star-system",
-     "games": 551,
+     "games": 552,
      "win": 76
     },
     {
      "vs": "noah-stall",
-     "games": 112,
+     "games": 113,
      "win": 69
     },
     {
@@ -412,208 +412,32 @@
    "vsArchBad": [
     {
      "vs": "helm-carry",
-     "games": 704,
+     "games": 706,
      "win": 38
     },
     {
      "vs": "nayuta-rush",
-     "games": 534,
+     "games": 536,
      "win": 39
     }
    ]
   },
   "notes": {
-   "en": "Data-mined from 3505 Champion Arena rounds, win rate 61%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 3505 回合統計而來（整體勝率 61%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：桑迪 珍藏 14%、拉普拉斯:究極英雄 100%、特蕾娜 76%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：3505 回合，胜率 61%。",
-   "ja": "データ：3505回合、勝率 61%。"
+   "en": "Data-mined from 3513 Champion Arena rounds, win rate 61%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 3513 回合統計而來（整體勝率 61%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：桑迪 珍藏 13%、拉普拉斯:究極英雄 100%、特蕾娜 76%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：3513 回合，胜率 61%。",
+   "ja": "データ：3513回合、勝率 61%。"
   }
  },
  {
   "id": "mined-2",
-  "name": {
-   "en": "Moran: Treasure + Neon: Vision Eye + Noah (data-mined)",
-   "zh-TW": "牡丹 珍藏＋尼恩:透視之眼＋諾雅（資料挖掘）",
-   "zh-CN": "牡丹 珍藏＋尼恩:透視之眼＋諾雅（数据挖掘）",
-   "ja": "Moran: Treasure + Neon: Vision Eye + Noah（データ）"
-  },
-  "archetype": "mined-2",
-  "mode": "both",
-  "required": [
-   "moran-treasure",
-   "neon-vision-eye",
-   "noah"
-  ],
-  "flex": [
-   {
-    "slot": 1,
-    "options": [
-     "noise",
-     "rumani",
-     "anis-star",
-     "jackal",
-     "label",
-     "little-mermaid"
-    ]
-   },
-   {
-    "slot": 4,
-    "options": [
-     "jackal",
-     "rumani",
-     "trina",
-     "snow-white-heavy-arms",
-     "helm-treasure",
-     "mihara-bonding-chain"
-    ]
-   }
-  ],
-  "burstSlots": [
-   "I",
-   "I",
-   "III",
-   "II",
-   "I"
-  ],
-  "preferredSpeed": "3RL",
-  "counters": [
-   "mined-3",
-   "mined-19",
-   "mined-14",
-   "mined-20",
-   "mined-18",
-   "tactical-trio",
-   "scarlet-nuke",
-   "helm-carry",
-   "nayuta-carry",
-   "nayuta-rush",
-   "rosanna-counter",
-   "sg-burst",
-   "mermaid-disrupt"
-  ],
-  "counteredBy": [
-   "mined-0",
-   "mined-6",
-   "mined-7",
-   "mined-9",
-   "mined-10",
-   "mined-13",
-   "mined-15",
-   "anis-star-system",
-   "noah-stall"
-  ],
-  "priority": 2,
-  "chainRate": {
-   "moran-treasure": 98,
-   "neon-vision-eye": 99,
-   "noah": 100
-  },
-  "chainCore": [
-   "moran-treasure",
-   "neon-vision-eye",
-   "noah"
-  ],
-  "_stats": {
-   "matches": 2668,
-   "winRate": 58.4,
-   "vs": [
-    {
-     "vs": "mined-3",
-     "games": 196,
-     "win": 69
-    },
-    {
-     "vs": "mined-19",
-     "games": 37,
-     "win": 78
-    },
-    {
-     "vs": "mined-14",
-     "games": 37,
-     "win": 70
-    },
-    {
-     "vs": "mined-20",
-     "games": 45,
-     "win": 69
-    },
-    {
-     "vs": "mined-18",
-     "games": 50,
-     "win": 68
-    }
-   ],
-   "vsArch": [
-    {
-     "vs": "tactical-trio",
-     "games": 247,
-     "win": 72
-    },
-    {
-     "vs": "scarlet-nuke",
-     "games": 97,
-     "win": 91
-    },
-    {
-     "vs": "helm-carry",
-     "games": 551,
-     "win": 68
-    },
-    {
-     "vs": "nayuta-carry",
-     "games": 516,
-     "win": 69
-    },
-    {
-     "vs": "nayuta-rush",
-     "games": 407,
-     "win": 69
-    },
-    {
-     "vs": "rosanna-counter",
-     "games": 73,
-     "win": 88
-    },
-    {
-     "vs": "sg-burst",
-     "games": 73,
-     "win": 88
-    },
-    {
-     "vs": "mermaid-disrupt",
-     "games": 39,
-     "win": 74
-    }
-   ],
-   "vsArchBad": [
-    {
-     "vs": "anis-star-system",
-     "games": 457,
-     "win": 31
-    },
-    {
-     "vs": "noah-stall",
-     "games": 103,
-     "win": 36
-    }
-   ]
-  },
-  "notes": {
-   "en": "Data-mined from 2668 Champion Arena rounds, win rate 58%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 2668 回合統計而來（整體勝率 58%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：牡丹 珍藏 98%、尼恩:透視之眼 99%、諾雅 100%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：2668 回合，胜率 58%。",
-   "ja": "データ：2668回合、勝率 58%。"
-  }
- },
- {
-  "id": "mined-3",
   "name": {
    "en": "Helm: Treasure + Nayuta + Snow White: Heavy Arms (data-mined)",
    "zh-TW": "海倫 珍藏＋娜由塔＋白雪公主:重型武裝（資料挖掘）",
    "zh-CN": "海倫 珍藏＋娜由塔＋白雪公主:重型武裝（数据挖掘）",
    "ja": "Helm: Treasure + Nayuta + Snow White: Heavy Arms（データ）"
   },
-  "archetype": "mined-3",
+  "archetype": "mined-2",
   "mode": "both",
   "required": [
    "nayuta",
@@ -667,7 +491,7 @@
   ],
   "counteredBy": [
    "mined-0",
-   "mined-2",
+   "mined-3",
    "mined-6",
    "mined-7",
    "mined-10",
@@ -691,12 +515,12 @@
    "nayuta"
   ],
   "_stats": {
-   "matches": 2492,
-   "winRate": 62.4,
+   "matches": 2496,
+   "winRate": 62.5,
    "vs": [
     {
      "vs": "mined-1",
-     "games": 268,
+     "games": 269,
      "win": 71
     },
     {
@@ -733,7 +557,7 @@
     },
     {
      "vs": "soda-laplace",
-     "games": 232,
+     "games": 233,
      "win": 77
     },
     {
@@ -755,12 +579,12 @@
    "vsArchBad": [
     {
      "vs": "noah-launcher",
-     "games": 510,
+     "games": 511,
      "win": 37
     },
     {
      "vs": "anis-star-system",
-     "games": 408,
+     "games": 410,
      "win": 33
     },
     {
@@ -771,10 +595,186 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 2492 Champion Arena rounds, win rate 62%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 2492 回合統計而來（整體勝率 62%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：海倫 珍藏 98%、娜由塔 100%、白雪公主:重型武裝 0%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：2492 回合，胜率 62%。",
-   "ja": "データ：2492回合、勝率 62%。"
+   "en": "Data-mined from 2496 Champion Arena rounds, win rate 62%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 2496 回合統計而來（整體勝率 62%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：海倫 珍藏 98%、娜由塔 100%、白雪公主:重型武裝 0%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：2496 回合，胜率 62%。",
+   "ja": "データ：2496回合、勝率 62%。"
+  }
+ },
+ {
+  "id": "mined-3",
+  "name": {
+   "en": "Moran: Treasure + Neon: Vision Eye + Noah (data-mined)",
+   "zh-TW": "牡丹 珍藏＋尼恩:透視之眼＋諾雅（資料挖掘）",
+   "zh-CN": "牡丹 珍藏＋尼恩:透視之眼＋諾雅（数据挖掘）",
+   "ja": "Moran: Treasure + Neon: Vision Eye + Noah（データ）"
+  },
+  "archetype": "mined-3",
+  "mode": "both",
+  "required": [
+   "moran-treasure",
+   "neon-vision-eye",
+   "noah"
+  ],
+  "flex": [
+   {
+    "slot": 1,
+    "options": [
+     "noise",
+     "rumani",
+     "anis-star",
+     "jackal",
+     "label",
+     "little-mermaid"
+    ]
+   },
+   {
+    "slot": 4,
+    "options": [
+     "jackal",
+     "rumani",
+     "trina",
+     "snow-white-heavy-arms",
+     "helm-treasure",
+     "mihara-bonding-chain"
+    ]
+   }
+  ],
+  "burstSlots": [
+   "I",
+   "I",
+   "III",
+   "II",
+   "I"
+  ],
+  "preferredSpeed": "3RL",
+  "counters": [
+   "mined-2",
+   "mined-19",
+   "mined-14",
+   "mined-20",
+   "mined-18",
+   "tactical-trio",
+   "scarlet-nuke",
+   "helm-carry",
+   "nayuta-carry",
+   "nayuta-rush",
+   "rosanna-counter",
+   "sg-burst",
+   "mermaid-disrupt"
+  ],
+  "counteredBy": [
+   "mined-0",
+   "mined-6",
+   "mined-7",
+   "mined-9",
+   "mined-10",
+   "mined-13",
+   "mined-15",
+   "anis-star-system",
+   "noah-stall"
+  ],
+  "priority": 2,
+  "chainRate": {
+   "moran-treasure": 98,
+   "neon-vision-eye": 99,
+   "noah": 100
+  },
+  "chainCore": [
+   "moran-treasure",
+   "neon-vision-eye",
+   "noah"
+  ],
+  "_stats": {
+   "matches": 2671,
+   "winRate": 58.3,
+   "vs": [
+    {
+     "vs": "mined-2",
+     "games": 196,
+     "win": 69
+    },
+    {
+     "vs": "mined-19",
+     "games": 37,
+     "win": 78
+    },
+    {
+     "vs": "mined-14",
+     "games": 37,
+     "win": 70
+    },
+    {
+     "vs": "mined-20",
+     "games": 45,
+     "win": 69
+    },
+    {
+     "vs": "mined-18",
+     "games": 50,
+     "win": 68
+    }
+   ],
+   "vsArch": [
+    {
+     "vs": "tactical-trio",
+     "games": 247,
+     "win": 72
+    },
+    {
+     "vs": "scarlet-nuke",
+     "games": 97,
+     "win": 91
+    },
+    {
+     "vs": "helm-carry",
+     "games": 552,
+     "win": 68
+    },
+    {
+     "vs": "nayuta-carry",
+     "games": 516,
+     "win": 69
+    },
+    {
+     "vs": "nayuta-rush",
+     "games": 407,
+     "win": 69
+    },
+    {
+     "vs": "rosanna-counter",
+     "games": 73,
+     "win": 88
+    },
+    {
+     "vs": "sg-burst",
+     "games": 73,
+     "win": 88
+    },
+    {
+     "vs": "mermaid-disrupt",
+     "games": 39,
+     "win": 74
+    }
+   ],
+   "vsArchBad": [
+    {
+     "vs": "anis-star-system",
+     "games": 458,
+     "win": 31
+    },
+    {
+     "vs": "noah-stall",
+     "games": 103,
+     "win": 36
+    }
+   ]
+  },
+  "notes": {
+   "en": "Data-mined from 2671 Champion Arena rounds, win rate 58%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 2671 回合統計而來（整體勝率 58%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：牡丹 珍藏 98%、尼恩:透視之眼 99%、諾雅 100%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：2671 回合，胜率 58%。",
+   "ja": "データ：2671回合、勝率 58%。"
   }
  },
  {
@@ -841,7 +841,7 @@
    "sg-burst"
   ],
   "counteredBy": [
-   "mined-3",
+   "mined-2",
    "mined-10",
    "mined-19",
    "mined-20",
@@ -860,7 +860,7 @@
    "soda"
   ],
   "_stats": {
-   "matches": 2354,
+   "matches": 2357,
    "winRate": 60.4,
    "vs": [
     {
@@ -902,17 +902,17 @@
     },
     {
      "vs": "noah-launcher",
-     "games": 454,
+     "games": 455,
      "win": 66
     },
     {
      "vs": "moran-system",
-     "games": 480,
+     "games": 481,
      "win": 66
     },
     {
      "vs": "anis-star-system",
-     "games": 383,
+     "games": 384,
      "win": 78
     },
     {
@@ -927,7 +927,7 @@
     },
     {
      "vs": "noah-stall",
-     "games": 75,
+     "games": 76,
      "win": 84
     },
     {
@@ -955,10 +955,10 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 2354 Champion Arena rounds, win rate 60%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 2354 回合統計而來（整體勝率 60%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：阿妮斯 2%、拉普拉斯:究極英雄 100%、索達 100%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：2354 回合，胜率 60%。",
-   "ja": "データ：2354回合、勝率 60%。"
+   "en": "Data-mined from 2357 Champion Arena rounds, win rate 60%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 2357 回合統計而來（整體勝率 60%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：阿妮斯 2%、拉普拉斯:究極英雄 100%、索達 100%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：2357 回合，胜率 60%。",
+   "ja": "データ：2357回合、勝率 60%。"
   }
  },
  {
@@ -1042,7 +1042,7 @@
    "noise"
   ],
   "_stats": {
-   "matches": 2257,
+   "matches": 2263,
    "winRate": 59.3,
    "vs": [
     {
@@ -1074,7 +1074,7 @@
     },
     {
      "vs": "anis-star-system",
-     "games": 356,
+     "games": 357,
      "win": 37
     },
     {
@@ -1086,17 +1086,17 @@
    "vsArch": [
     {
      "vs": "helm-carry",
-     "games": 384,
+     "games": 387,
      "win": 63
     },
     {
      "vs": "nayuta-carry",
-     "games": 400,
+     "games": 401,
      "win": 70
     },
     {
      "vs": "nayuta-rush",
-     "games": 287,
+     "games": 288,
      "win": 65
     },
     {
@@ -1122,10 +1122,10 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 2257 Champion Arena rounds, win rate 59%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 2257 回合統計而來（整體勝率 59%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：布蘭兒 100%、豺狼 1%、諾伊斯 99%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：2257 回合，胜率 59%。",
-   "ja": "データ：2257回合、勝率 59%。"
+   "en": "Data-mined from 2263 Champion Arena rounds, win rate 59%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 2263 回合統計而來（整體勝率 59%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：布蘭兒 100%、豺狼 1%、諾伊斯 99%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：2263 回合，胜率 59%。",
+   "ja": "データ：2263回合、勝率 59%。"
   }
  },
  {
@@ -1176,11 +1176,11 @@
   ],
   "preferredSpeed": "3RL",
   "counters": [
-   "mined-3",
+   "mined-2",
    "mined-7",
    "mined-8",
    "mined-5",
-   "mined-2",
+   "mined-3",
    "cinderella-carry",
    "rosanna-counter",
    "sg-burst",
@@ -1216,7 +1216,7 @@
    "winRate": 68.4,
    "vs": [
     {
-     "vs": "mined-3",
+     "vs": "mined-2",
      "games": 63,
      "win": 68
     },
@@ -1236,7 +1236,7 @@
      "win": 71
     },
     {
-     "vs": "mined-2",
+     "vs": "mined-3",
      "games": 94,
      "win": 76
     }
@@ -1368,8 +1368,8 @@
   "counters": [
    "mined-5",
    "mined-10",
-   "mined-3",
    "mined-2",
+   "mined-3",
    "noah-launcher",
    "nayuta-carry",
    "helm-carry",
@@ -1386,6 +1386,7 @@
    "mined-6",
    "mined-8",
    "anis-star-system",
+   "noah-stall",
    "soda-laplace"
   ],
   "priority": 2,
@@ -1399,13 +1400,13 @@
    "moran-treasure"
   ],
   "_stats": {
-   "matches": 1320,
-   "winRate": 63.3,
+   "matches": 1324,
+   "winRate": 63.2,
    "vs": [
     {
      "vs": "mined-5",
-     "games": 89,
-     "win": 62
+     "games": 90,
+     "win": 61
     },
     {
      "vs": "mined-10",
@@ -1413,35 +1414,35 @@
      "win": 87
     },
     {
-     "vs": "mined-3",
-     "games": 79,
-     "win": 67
+     "vs": "mined-2",
+     "games": 80,
+     "win": 68
     },
     {
-     "vs": "mined-2",
-     "games": 73,
-     "win": 75
+     "vs": "mined-3",
+     "games": 74,
+     "win": 74
     }
    ],
    "vsArch": [
     {
      "vs": "noah-launcher",
-     "games": 267,
+     "games": 269,
      "win": 61
     },
     {
      "vs": "nayuta-carry",
-     "games": 252,
+     "games": 253,
      "win": 75
     },
     {
      "vs": "helm-carry",
-     "games": 271,
+     "games": 272,
      "win": 71
     },
     {
      "vs": "nayuta-rush",
-     "games": 207,
+     "games": 208,
      "win": 76
     },
     {
@@ -1461,15 +1462,20 @@
     },
     {
      "vs": "moran-system",
-     "games": 242,
+     "games": 243,
      "win": 67
     }
    ],
    "vsArchBad": [
     {
      "vs": "anis-star-system",
-     "games": 234,
+     "games": 235,
      "win": 35
+    },
+    {
+     "vs": "noah-stall",
+     "games": 48,
+     "win": 40
     },
     {
      "vs": "soda-laplace",
@@ -1479,10 +1485,10 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 1320 Champion Arena rounds, win rate 63%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 1320 回合統計而來（整體勝率 63%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：貝伊 珍藏 100%、餅乾 0%、牡丹 珍藏 94%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：1320 回合，胜率 63%。",
-   "ja": "データ：1320回合、勝率 63%。"
+   "en": "Data-mined from 1324 Champion Arena rounds, win rate 63%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 1324 回合統計而來（整體勝率 63%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：貝伊 珍藏 100%、餅乾 0%、牡丹 珍藏 94%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：1324 回合，胜率 63%。",
+   "ja": "データ：1324回合、勝率 63%。"
   }
  },
  {
@@ -1706,7 +1712,7 @@
    "mined-6",
    "mined-8",
    "mined-5",
-   "mined-2",
+   "mined-3",
    "helm-carry",
    "nayuta-carry",
    "nayuta-rush",
@@ -1735,7 +1741,7 @@
    "mihara-bonding-chain"
   ],
   "_stats": {
-   "matches": 1140,
+   "matches": 1142,
    "winRate": 66.6,
    "vs": [
     {
@@ -1754,8 +1760,8 @@
      "win": 79
     },
     {
-     "vs": "mined-2",
-     "games": 62,
+     "vs": "mined-3",
+     "games": 63,
      "win": 63
     }
    ],
@@ -1782,7 +1788,7 @@
     },
     {
      "vs": "noah-launcher",
-     "games": 239,
+     "games": 240,
      "win": 62
     },
     {
@@ -1817,7 +1823,7 @@
     },
     {
      "vs": "tactical-trio",
-     "games": 94,
+     "games": 95,
      "win": 85
     }
    ],
@@ -1830,10 +1836,10 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 1140 Champion Arena rounds, win rate 67%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 1140 回合統計而來（整體勝率 67%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：餅乾 1%、灰姑娘 24%、米哈拉:靈魂鎖鏈 76%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：1140 回合，胜率 67%。",
-   "ja": "データ：1140回合、勝率 67%。"
+   "en": "Data-mined from 1142 Champion Arena rounds, win rate 67%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 1142 回合統計而來（整體勝率 67%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：餅乾 1%、灰姑娘 24%、米哈拉:靈魂鎖鏈 76%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：1142 回合，胜率 67%。",
+   "ja": "データ：1142回合、勝率 67%。"
   }
  },
  {
@@ -1885,8 +1891,8 @@
   "preferredSpeed": "3RL",
   "counters": [
    "mined-1",
-   "mined-3",
    "mined-2",
+   "mined-3",
    "mined-4",
    "soda-laplace",
    "scarlet-nuke",
@@ -1921,12 +1927,12 @@
      "win": 67
     },
     {
-     "vs": "mined-3",
+     "vs": "mined-2",
      "games": 41,
      "win": 68
     },
     {
-     "vs": "mined-2",
+     "vs": "mined-3",
      "games": 78,
      "win": 64
     },
@@ -2168,7 +2174,7 @@
   ],
   "preferredSpeed": "3RL",
   "counters": [
-   "mined-3",
+   "mined-2",
    "moran-system",
    "cinderella-carry",
    "tactical-trio",
@@ -2195,7 +2201,7 @@
    "winRate": 59.3,
    "vs": [
     {
-     "vs": "mined-3",
+     "vs": "mined-2",
      "games": 34,
      "win": 62
     }
@@ -2291,14 +2297,14 @@
   "preferredSpeed": "3RL",
   "counters": [
    "mined-0",
-   "mined-2",
+   "mined-3",
    "moran-system",
    "cinderella-carry",
    "noah-launcher",
    "anis-star-system"
   ],
   "counteredBy": [
-   "mined-3",
+   "mined-2",
    "helm-carry",
    "nayuta-carry",
    "nayuta-rush"
@@ -2322,7 +2328,7 @@
      "win": 71
     },
     {
-     "vs": "mined-2",
+     "vs": "mined-3",
      "games": 38,
      "win": 61
     }
@@ -2418,6 +2424,7 @@
   "counters": [
    "mined-1",
    "soda-laplace",
+   "blanc-indom",
    "cinderella-carry",
    "rosanna-counter",
    "sg-burst",
@@ -2425,7 +2432,7 @@
   ],
   "counteredBy": [
    "mined-0",
-   "mined-2",
+   "mined-3",
    "moran-system",
    "noah-launcher",
    "anis-star-system"
@@ -2440,37 +2447,42 @@
    "red-hood"
   ],
   "_stats": {
-   "matches": 592,
+   "matches": 596,
    "winRate": 62.2,
    "vs": [
     {
      "vs": "mined-1",
-     "games": 48,
+     "games": 49,
      "win": 67
     }
    ],
    "vsArchBad": [
     {
      "vs": "moran-system",
-     "games": 104,
-     "win": 36
+     "games": 105,
+     "win": 35
     },
     {
      "vs": "noah-launcher",
-     "games": 120,
-     "win": 39
+     "games": 121,
+     "win": 40
     },
     {
      "vs": "anis-star-system",
-     "games": 110,
+     "games": 112,
      "win": 32
     }
    ],
    "vsArch": [
     {
      "vs": "soda-laplace",
-     "games": 34,
-     "win": 82
+     "games": 35,
+     "win": 83
+    },
+    {
+     "vs": "blanc-indom",
+     "games": 48,
+     "win": 60
     },
     {
      "vs": "cinderella-carry",
@@ -2495,10 +2507,10 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 592 Champion Arena rounds, win rate 62%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 592 回合統計而來（整體勝率 62%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：拉普拉斯 珍藏 1%、小紅帽 100%、白雪公主:重型武裝 2%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：592 回合，胜率 62%。",
-   "ja": "データ：592回合、勝率 62%。"
+   "en": "Data-mined from 596 Champion Arena rounds, win rate 62%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 596 回合統計而來（整體勝率 62%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：拉普拉斯 珍藏 1%、小紅帽 100%、白雪公主:重型武裝 2%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：596 回合，胜率 62%。",
+   "ja": "データ：596回合、勝率 62%。"
   }
  },
  {
@@ -2542,8 +2554,8 @@
   ],
   "preferredSpeed": "3RL",
   "counters": [
-   "mined-2",
    "mined-3",
+   "mined-2",
    "noah-launcher",
    "moran-system",
    "tactical-trio",
@@ -2567,25 +2579,25 @@
    "neon-vision-eye"
   ],
   "_stats": {
-   "matches": 521,
-   "winRate": 70.4,
+   "matches": 523,
+   "winRate": 70.6,
    "vs": [
     {
-     "vs": "mined-2",
+     "vs": "mined-3",
      "games": 34,
      "win": 91
     },
     {
-     "vs": "mined-3",
-     "games": 40,
+     "vs": "mined-2",
+     "games": 41,
      "win": 88
     }
    ],
    "vsArch": [
     {
      "vs": "noah-launcher",
-     "games": 94,
-     "win": 71
+     "games": 95,
+     "win": 72
     },
     {
      "vs": "moran-system",
@@ -2599,17 +2611,17 @@
     },
     {
      "vs": "helm-carry",
-     "games": 96,
+     "games": 97,
      "win": 88
     },
     {
      "vs": "nayuta-carry",
-     "games": 93,
+     "games": 94,
      "win": 90
     },
     {
      "vs": "nayuta-rush",
-     "games": 76,
+     "games": 77,
      "win": 92
     }
    ],
@@ -2622,10 +2634,10 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 521 Champion Arena rounds, win rate 70%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 521 回合統計而來（整體勝率 70%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：阿妮斯:超級巨星 15%、貝伊 珍藏 99%、尼恩:透視之眼 96%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：521 回合，胜率 70%。",
-   "ja": "データ：521回合、勝率 70%。"
+   "en": "Data-mined from 523 Champion Arena rounds, win rate 71%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 523 回合統計而來（整體勝率 71%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：阿妮斯:超級巨星 15%、貝伊 珍藏 99%、尼恩:透視之眼 96%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：523 回合，胜率 71%。",
+   "ja": "データ：523回合、勝率 71%。"
   }
  },
  {
@@ -2931,13 +2943,13 @@
   ],
   "preferredSpeed": "3RL",
   "counters": [
-   "mined-3",
+   "mined-2",
    "tactical-trio",
    "nayuta-carry",
    "nayuta-rush"
   ],
   "counteredBy": [
-   "mined-2",
+   "mined-3",
    "mined-5",
    "blanc-indom"
   ],
@@ -2955,7 +2967,7 @@
    "winRate": 56.3,
    "vs": [
     {
-     "vs": "mined-3",
+     "vs": "mined-2",
      "games": 31,
      "win": 61
     }
@@ -3037,7 +3049,7 @@
   "counters": [
    "mined-1",
    "mined-4",
-   "mined-3",
+   "mined-2",
    "blanc-indom",
    "nayuta-carry",
    "tactical-trio",
@@ -3046,7 +3058,7 @@
    "soda-laplace"
   ],
   "counteredBy": [
-   "mined-2",
+   "mined-3",
    "noah-launcher"
   ],
   "priority": 2,
@@ -3074,7 +3086,7 @@
      "win": 79
     },
     {
-     "vs": "mined-3",
+     "vs": "mined-2",
      "games": 39,
      "win": 74
     }
@@ -3183,7 +3195,7 @@
   ],
   "counteredBy": [
    "mined-0",
-   "mined-2",
+   "mined-3",
    "mined-5",
    "moran-system",
    "anis-star-system",
@@ -3308,7 +3320,7 @@
    "mined-0",
    "mined-4",
    "mined-1",
-   "mined-3",
+   "mined-2",
    "nayuta-carry",
    "helm-carry",
    "nayuta-rush",
@@ -3332,8 +3344,8 @@
    "sakura"
   ],
   "_stats": {
-   "matches": 360,
-   "winRate": 70.3,
+   "matches": 361,
+   "winRate": 70.4,
    "vs": [
     {
      "vs": "mined-0",
@@ -3347,11 +3359,11 @@
     },
     {
      "vs": "mined-1",
-     "games": 50,
+     "games": 51,
      "win": 78
     },
     {
-     "vs": "mined-3",
+     "vs": "mined-2",
      "games": 36,
      "win": 89
     }
@@ -3397,10 +3409,10 @@
    ]
   },
   "notes": {
-   "en": "Data-mined from 360 Champion Arena rounds, win rate 70%. Flex options are the most common teammates per position.",
-   "zh-TW": "由 nikkeari 冠軍競技場 360 回合統計而來（整體勝率 70%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：拉普拉斯:究極英雄 100%、諾雅 100%、櫻花 100%。這是統計結果，不是人工驗證的打法。",
-   "zh-CN": "数据挖掘：360 回合，胜率 70%。",
-   "ja": "データ：360回合、勝率 70%。"
+   "en": "Data-mined from 361 Champion Arena rounds, win rate 70%. Flex options are the most common teammates per position.",
+   "zh-TW": "由 nikkeari 冠軍競技場 361 回合統計而來（整體勝率 70%）；核心角站位取最常見位置，彈性位人選是該位置最常搭配的角色。這些對局裡實際開爆裂的核心角：拉普拉斯:究極英雄 100%、諾雅 100%、櫻花 100%。這是統計結果，不是人工驗證的打法。",
+   "zh-CN": "数据挖掘：361 回合，胜率 70%。",
+   "ja": "データ：361回合、勝率 70%。"
   }
  },
  {
