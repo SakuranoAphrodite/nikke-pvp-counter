@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NIKKE 越戰計算機</title>
+<title>NIKKE 越戰計算機｜戰力差懲罰試算</title>
+<meta name="description" content="NIKKE 越戰試算工具：輸入我方與對方（或關卡）戰力，試算戰力差造成的能力懲罰，支援 PVE 與 PVP。">
+<link rel="canonical" href="https://sakuranoaphrodite.github.io/nikke-pvp-counter/NIKKE-%E8%B6%8A%E6%88%B0%E8%A8%88%E7%AE%97%E6%A9%9F.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NIKKE 競技場解隊助手">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="NIKKE 越戰計算機｜戰力差懲罰試算">
+<meta property="og:description" content="NIKKE 越戰試算工具：輸入我方與對方（或關卡）戰力，試算戰力差造成的能力懲罰，支援 PVE 與 PVP。">
+<meta property="og:url" content="https://sakuranoaphrodite.github.io/nikke-pvp-counter/NIKKE-%E8%B6%8A%E6%88%B0%E8%A8%88%E7%AE%97%E6%A9%9F.html">
+<meta name="twitter:card" content="summary">
 <style>
 :root{--bg:#0f1117;--panel:#171a23;--panel2:#1f2330;--line:#2b3040;--text:#e8eaf0;--muted:#9aa3b5;--accent:#7c6cff;--accent2:#4fc3f7;--good:#3ddc84;--warn:#ffb347;--bad:#ff5c7a}
 *{box-sizing:border-box}
@@ -142,6 +151,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
     <li>有日本玩家（X）主張競技場超過門檻後套用的是關卡表（15.41% 就扣 42.56%）；Prydwen、nikke.gg、NIKKE Synergy 三處一致寫 20% 起，本工具採後者。</li>
     <li>nikke.gg 另提到：戰力差大到有懲罰時，射擊目標的規則會變得不穩定。第三方指南（topuplist）稱冠軍競技場沒有戰力懲罰、等級鎖 400，未經官方資料證實。</li>
   </ul>
+  <p class="src"><b>隱私：</b>線上版有匿名訪問統計（<a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>，不使用 cookie），只記瀏覽次數、來源網站、瀏覽器、螢幕大小與大致地區；你輸入的戰力不會送出。離線開啟檔案時不統計。</p>
   <p class="src"><b>來源：</b>
     <a href="https://www.prydwen.gg/nikke/guides/stage-penalty" target="_blank" rel="noopener">Prydwen：Stage penalty</a>（2024-02-14，含完整對照表）、
     <a href="https://www.prydwen.gg/nikke/guides/pvp-mechanics" target="_blank" rel="noopener">Prydwen：PvP Arena Mechanics</a>（Info #18，原始出處為 NGA 的 PVP 攻略）、
@@ -543,6 +553,15 @@ chart.addEventListener('pointerleave',chartLeave);
 load();
 render();
 })();
+</script>
+<!-- 匿名訪問統計（GoatCounter）。只在正式線上網址載入：離線開檔、本機測試、別人 fork 的版本都不送資料 -->
+<script>
+if(location.hostname==='sakuranoaphrodite.github.io'){
+  const s=document.createElement('script');
+  s.async=true; s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://nikke-pvp-counter.goatcounter.com/count';
+  document.body.appendChild(s);
+}
 </script>
 </body>
 </html>

@@ -4,7 +4,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NIKKE 競技場解隊助手</title>
+<title>NIKKE 競技場解隊助手｜PVP 反制隊伍、克制陣容查詢</title>
+<meta name="description" content="NIKKE 競技場（PVP）解隊工具：輸入對方防守隊，分析速度階、爆裂鏈與威脅，並從你的角色庫組出反制隊。">
+<link rel="canonical" href="https://sakuranoaphrodite.github.io/nikke-pvp-counter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NIKKE 競技場解隊助手">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="NIKKE 競技場解隊助手｜PVP 反制隊伍、克制陣容查詢">
+<meta property="og:description" content="NIKKE 競技場（PVP）解隊工具：輸入對方防守隊，分析速度階、爆裂鏈與威脅，並從你的角色庫組出反制隊。">
+<meta property="og:url" content="https://sakuranoaphrodite.github.io/nikke-pvp-counter/">
+<meta name="twitter:card" content="summary">
 <style>
 :root{
   --bg:#0f1117;--panel:#171a23;--panel2:#1f2330;--line:#2b3040;--text:#e8eaf0;--muted:#9aa3b5;
@@ -514,6 +523,7 @@ details.mods summary{color:var(--muted)}
       <li>把它放到專案根目錄（和 index.html 同層）並推送到 GitHub。</li>
       <li>網頁不會自動讀這份檔案：任何人第一次打開都是空白的角色庫與紀錄，資料只存在各自的瀏覽器，所以可以放心把網址給別人用。要用自己的資料時，到「我的角色庫」按「從 GitHub 載入資料」：角色庫換成倉庫的版本，對戰紀錄、對方隊伍歷史、儲存隊伍與特殊競技場資料「合併」進本機，只加入本機沒有的，本機已有的不刪也不覆蓋。</li>
       <li>「匯入 JSON」也是同樣的合併。想用檔案或倉庫的內容完整取代本機資料（例如還原備份、或換掉改過標籤的舊紀錄），改按紅色的「匯入並取代」或「從 GitHub 完整取代」，會先問一次再動作，手機也能用。</li>
+      <li>線上版有匿名訪問統計（<a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>，不使用 cookie），只記瀏覽次數、來源網站、瀏覽器、螢幕大小與大致地區；你的角色庫、隊伍與對戰紀錄不會送出。離線開啟檔案時不統計。</li>
     </ul>
     <h3 id="jump-help-update" class="jump-target">新角色出來怎麼辦</h3>
     <ul class="tips">
@@ -2570,6 +2580,15 @@ document.addEventListener('click',e=>{
 loadRemoteReferences(); // roster.json 不自動讀取，只有「從 GitHub 載入資料」按鈕才載入
 
 migrateSpSid(); updateOwnedCount(); refresh();
+</script>
+<!-- 匿名訪問統計（GoatCounter）。只在正式線上網址載入：離線開檔、本機測試、別人 fork 的版本都不送資料 -->
+<script>
+if(location.hostname==='sakuranoaphrodite.github.io'){
+  const s=document.createElement('script');
+  s.async=true; s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://nikke-pvp-counter.goatcounter.com/count';
+  document.body.appendChild(s);
+}
 </script>
 </body>
 </html>
