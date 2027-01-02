@@ -1,6 +1,6 @@
 {
-"source": "nikke.top（NIKKE Arena Tools）前端資料，版本 V3.1.0",
-"fetched": "2026-12-19",
+"source": "nikke.top（NIKKE Arena Tools）前端資料，版本 V3.1.2",
+"fetched": "2027-01-02",
 "fps": 60,
 "keyPoints": [
 {
@@ -1516,7 +1516,7 @@
 "eunhwa-tactical-upgrade": {
 "top": "163",
 "w": "SR",
-"rate": 2.9,
+"rate": 2.8,
 "mult": 1,
 "hpc": 1,
 "hint": 1,
@@ -1556,7 +1556,7 @@
 "mult": 1,
 "hpc": 1,
 "hint": 1,
-"int": 90
+"int": 92
 },
 "ada": {
 "top": "168",
